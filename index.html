@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aung Nyi Latt · Data science</title>
+    <meta
+      name="description"
+      content="Aung Nyi Latt is a Computer Science student at Rangsit University, Thailand, building machine learning models and data apps with Python."
+    />
+    <meta property="og:title" content="Aung Nyi Latt · Data science" />
+    <meta
+      property="og:description"
+      content="Models, analysis and the apps around them. Python, scikit-learn, XGBoost, Streamlit, FastAPI."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0f12" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f12'/%3E%3Crect x='7' y='17' width='4' height='8' fill='%234fd1c5'/%3E%3Crect x='14' y='11' width='4' height='14' fill='%23f6b04b'/%3E%3Crect x='21' y='6' width='4' height='19' fill='%234fd1c5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark")
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #0b0f12;
+        --bg-2: #11171b;
+        --panel: #131a1f;
+        --line: #232d34;
+        --text: #e8edf0;
+        --muted: #9aa6ae;
+        --accent: #4fd1c5;
+        --accent-ink: #052421;
+        --warm: #f6b04b;
+        --cool: #8ab4ff;
+        --shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+        --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+        --wrap: 1180px;
+        color-scheme: dark;
+      }
+      :root[data-theme="light"] {
+        --bg: #f6f6f1;
+        --bg-2: #eeede6;
+        --panel: #ffffff;
+        --line: #d8d8cd;
+        --text: #15191c;
+        --muted: #5a636b;
+        --accent: #0b766d;
+        --accent-ink: #ffffff;
+        --warm: #b2690a;
+        --cool: #2a62c4;
+        --shadow: 0 30px 70px -45px rgba(20, 24, 26, 0.45);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #f6f6f1;
+          --bg-2: #eeede6;
+          --panel: #ffffff;
+          --line: #d8d8cd;
+          --text: #15191c;
+          --muted: #5a636b;
+          --accent: #0b766d;
+          --accent-ink: #ffffff;
+          --warm: #b2690a;
+          --cool: #2a62c4;
+          --shadow: 0 30px 70px -45px rgba(20, 24, 26, 0.45);
+          color-scheme: light;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--display);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 64px 64px;
+        opacity: 0.25;
+        mask-image: radial-gradient(
+          ellipse 90% 70% at 50% 0%,
+          #000 20%,
+          transparent 75%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 90% 70% at 50% 0%,
+          #000 20%,
+          transparent 75%
+        );
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 20;
+        background: var(--accent);
+        color: var(--accent-ink);
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+
+      /* Nav */
+      .nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 18px 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: auto;
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 18px;
+      }
+      .brand-mark i {
+        display: block;
+        width: 5px;
+        border-radius: 1px;
+        background: var(--accent);
+      }
+      .brand-mark i:nth-child(1) {
+        height: 8px;
+      }
+      .brand-mark i:nth-child(2) {
+        height: 13px;
+        background: var(--warm);
+      }
+      .brand-mark i:nth-child(3) {
+        height: 18px;
+      }
+      .nav nav {
+        display: flex;
+        gap: 22px;
+      }
+      .nav nav a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav nav a:hover {
+        color: var(--text);
+      }
+      .theme {
+        width: 44px;
+        height: 26px;
+        border-radius: 999px;
+        cursor: pointer;
+        flex-shrink: 0;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        position: relative;
+      }
+      .theme-dot {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        transition: transform 0.25s ease;
+      }
+      :root[data-theme="light"] .theme-dot {
+        transform: translateX(18px);
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) .theme-dot {
+          transform: translateX(18px);
+        }
+      }
+
+      /* Hero */
+      .hero {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 56px 24px 96px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        background: var(--panel);
+      }
+      .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+        animation: pulse 2.2s infinite;
+      }
+      @keyframes pulse {
+        70% {
+          box-shadow: 0 0 0 9px transparent;
+        }
+        100% {
+          box-shadow: 0 0 0 0 transparent;
+        }
+      }
+      h1 {
+        margin-top: 22px;
+        font-size: clamp(56px, 9vw, 128px);
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        font-weight: 700;
+      }
+      h1 .line {
+        display: block;
+      }
+      .dot {
+        color: var(--accent);
+      }
+      .lede {
+        margin-top: 26px;
+        font-size: clamp(20px, 2.1vw, 26px);
+        line-height: 1.35;
+        font-weight: 500;
+        max-width: 22em;
+      }
+      .sub {
+        margin-top: 14px;
+        color: var(--muted);
+        max-width: 30em;
+      }
+      .cta {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      /* Score panel */
+      .score {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 20px 18px;
+        box-shadow: var(--shadow);
+        font-family: var(--mono);
+      }
+      .score-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+      }
+      .score-title {
+        font-weight: 500;
+      }
+      .score-meta {
+        color: var(--muted);
+      }
+      .score-axis {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) 118px;
+        column-gap: 12px;
+        margin: 16px 6px 6px;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--line);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .score-axis .ticks {
+        display: flex;
+        justify-content: space-between;
+      }
+      .rows li + li {
+        margin-top: 2px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) 118px;
+        column-gap: 12px;
+        align-items: center;
+        padding: 7px 6px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .row:hover {
+        background: var(--bg-2);
+      }
+      .r-name {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .row:hover .r-name {
+        color: var(--text);
+      }
+      .r-bar {
+        position: relative;
+        height: 20px;
+        background: color-mix(in srgb, var(--line) 45%, transparent);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .r-bar i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: calc(var(--v) * 1%);
+        border-radius: 4px;
+        background: var(--accent);
+        transform-origin: left center;
+        animation: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(var(--d) * 90ms + 200ms);
+      }
+      .row.b .r-bar i {
+        background: var(--warm);
+      }
+      .row.c .r-bar i {
+        background: var(--cool);
+      }
+      .row.dim .r-bar i {
+        background: var(--muted);
+        opacity: 0.55;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .r-val {
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+      .r-val b {
+        font-weight: 700;
+      }
+      .r-val span {
+        color: var(--muted);
+      }
+      .score-foot {
+        margin-top: 14px;
+        font-family: var(--display);
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      /* Blocks */
+      .block {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 88px 24px;
+        border-top: 1px solid var(--line);
+      }
+      .block-head {
+        margin-bottom: 48px;
+        max-width: 760px;
+      }
+      .kicker {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      h2 {
+        margin-top: 12px;
+        font-size: clamp(30px, 4.2vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      h3 {
+        font-size: clamp(24px, 2.6vw, 34px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      /* Projects */
+      .project {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+        padding: 36px 0;
+      }
+      .project + .project {
+        border-top: 1px dashed var(--line);
+      }
+      .project.flip .shot {
+        order: 2;
+      }
+      .shot {
+        display: block;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        transition: transform 0.35s ease;
+      }
+      .shot-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        background: var(--bg-2);
+        border-bottom: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .shot-bar i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      .shot-bar span {
+        margin-left: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .project:hover .shot {
+        transform: translateY(-4px) rotate(-0.4deg);
+      }
+      .project.flip:hover .shot {
+        transform: translateY(-4px) rotate(0.4deg);
+      }
+      .p-tag {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .p-body > p:not(.p-tag):not(.links) {
+        margin-top: 14px;
+        color: var(--muted);
+      }
+      .facts {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .facts dt {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--accent);
+        line-height: 1.1;
+      }
+      .facts dd {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.35;
+        margin-top: 4px;
+      }
+      .chips {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips li {
+        font-family: var(--mono);
+        font-size: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 11px;
+        color: var(--muted);
+      }
+      .links {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+      }
+      .links a,
+      .contact-links a {
+        font-weight: 600;
+        text-decoration: none;
+        padding-bottom: 2px;
+        background: linear-gradient(var(--accent), var(--accent)) left bottom /
+          100% 2px no-repeat;
+        transition:
+          background-size 0.25s,
+          color 0.2s;
+      }
+      .links a:hover,
+      .contact-links a:hover {
+        color: var(--accent);
+        background-size: 0 2px;
+      }
+
+      /* Experience + skills rows */
+      .rows-list > div {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 24px;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .rows-list > div:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .rows-list dt {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        color: var(--accent);
+        padding-top: 4px;
+      }
+      .rows-list dt small {
+        display: block;
+        color: var(--muted);
+        font-size: 12.5px;
+        margin-top: 4px;
+      }
+      .skills dd {
+        font-size: clamp(18px, 2vw, 23px);
+        font-weight: 500;
+        line-height: 1.35;
+      }
+      .jobs h4 {
+        font-size: clamp(20px, 2vw, 24px);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+      }
+      .jobs h4 span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .jobs p {
+        margin-top: 8px;
+        color: var(--muted);
+        max-width: 40em;
+      }
+      .jobs p b {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 56px;
+      }
+      .prose p + p {
+        margin-top: 16px;
+      }
+      .prose p {
+        color: var(--muted);
+      }
+      .prose p:first-child {
+        color: var(--text);
+        font-size: 19px;
+      }
+      .timeline li {
+        display: grid;
+        grid-template-columns: 84px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+      }
+      .timeline li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .timeline span {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+        padding-top: 3px;
+      }
+      .timeline div {
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .timeline div b {
+        display: block;
+        color: var(--text);
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      /* Contact */
+      .contact h2 {
+        font-size: clamp(36px, 6.4vw, 84px);
+        max-width: 14em;
+      }
+      .contact h2 a {
+        text-decoration: none;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .contact h2 a .dot {
+        color: var(--text);
+      }
+      .contact h2 a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 8px;
+      }
+      .contact-links {
+        margin-top: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 32px;
+        font-family: var(--mono);
+        font-size: 15px;
+      }
+
+      .foot {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 28px 24px 44px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .foot a {
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: var(--text);
+      }
+
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 44px;
+          padding-top: 36px;
+          padding-bottom: 72px;
+        }
+        .project,
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .project.flip .shot {
+          order: 0;
+        }
+        .rows-list > div {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+      @media (max-width: 640px) {
+        body {
+          font-size: 16px;
+        }
+        .nav {
+          padding: 14px 16px;
+          gap: 14px;
+        }
+        .nav nav {
+          display: none;
+        }
+        .hero,
+        .block {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .block {
+          padding-top: 64px;
+          padding-bottom: 64px;
+        }
+        .block-head {
+          margin-bottom: 32px;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .facts > div {
+          display: grid;
+          grid-template-columns: 92px 1fr;
+          align-items: baseline;
+          gap: 10px;
+        }
+        .facts dd {
+          margin-top: 0;
+        }
+        .score {
+          padding: 16px 12px 14px;
+        }
+        .score-axis {
+          display: none;
+        }
+        .row {
+          grid-template-columns: 1fr auto;
+          row-gap: 5px;
+          padding: 8px 4px;
+        }
+        .r-bar {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          height: 14px;
+        }
+        .r-name {
+          color: var(--text);
+        }
+        .cta .btn {
+          flex: 1 1 auto;
+          justify-content: center;
+        }
+        .contact h2 a {
+          white-space: normal;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to work</a>
+
+    <div class="nav-bar">
+      <header class="nav">
+        <a class="brand" href="#top" aria-label="Aung Nyi Latt, home">
+          <span class="brand-mark" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          <span>aung.nyi.latt</span>
+        </a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button
+          class="theme"
+          type="button"
+          id="theme"
+          aria-label="Switch colour theme"
+        >
+          <span class="theme-dot" aria-hidden="true"></span>
+        </button>
+      </header>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">
+            <span class="pulse" aria-hidden="true"></span>Open to data science
+            &amp; analyst internships
+          </p>
+          <h1>
+            <span class="line">Aung Nyi</span>
+            <span class="line">Latt<span class="dot">.</span></span>
+          </h1>
+          <p class="lede">
+            I work with data. I clean it, test what's actually in it, and build
+            models and apps people can try.
+          </p>
+          <p class="sub">
+            Computer Science student at Rangsit University, Pathum Thani. Top 16
+            of 4,000+ in Kaggle's House Prices competition.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#work">See the work</a>
+            <a class="btn" data-link="github" rel="noopener">GitHub</a>
+            <a class="btn" href="mailto:aungnyilatt21@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <div class="score" aria-label="Results from my projects, drawn as bars">
+          <div class="score-head">
+            <span class="score-title">eval · portfolio.score()</span>
+            <span class="score-meta">6 metrics · all real</span>
+          </div>
+          <div class="score-axis" aria-hidden="true">
+            <span></span
+            ><span class="ticks"
+              ><span>0</span><span>25</span><span>50</span><span>75</span
+              ><span>100</span></span
+            ><span></span>
+          </div>
+          <ol class="rows">
+            <li>
+              <a class="row" href="#p-housing" style="--v: 99.6; --d: 0"
+                ><span class="r-name">housing-price-api</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"><b>#16</b> <span>/ 4,000+</span></span></a
+              >
+            </li>
+            <li>
+              <a class="row b" href="#p-churn" style="--v: 71; --d: 1"
+                ><span class="r-name">churn · logreg</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"><b>71%</b> <span>recall</span></span></a
+              >
+            </li>
+            <li>
+              <a class="row dim" href="#p-churn" style="--v: 47; --d: 2"
+                ><span class="r-name">churn · xgboost</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"><b>47%</b> <span>recall</span></span></a
+              >
+            </li>
+            <li>
+              <a class="row dim" href="#p-churn" style="--v: 86; --d: 3"
+                ><span class="r-name">churn · xgboost</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"><b>86%</b> <span>accuracy</span></span></a
+              >
+            </li>
+            <li>
+              <a class="row c" href="#experience" style="--v: 20; --d: 4"
+                ><span class="r-name">data-cleaning</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"
+                  ><b>20%</b> <span>time saved</span></span
+                ></a
+              >
+            </li>
+            <li>
+              <a class="row c" href="#about" style="--v: 86.9; --d: 5"
+                ><span class="r-name">toeic</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"><b>860</b> <span>/ 990</span></span></a
+              >
+            </li>
+          </ol>
+          <p class="score-foot">
+            Every bar is a real result, on a 0–100 scale. The grey ones are the
+            model I didn't pick. Select a row to jump to it.
+          </p>
+        </div>
+      </section>
+
+      <section id="work" class="block">
+        <header class="block-head">
+          <p class="kicker">01 · Selected work</p>
+          <h2>Three projects, all live. Open any of them.</h2>
+        </header>
+
+        <article class="project" id="p-housing">
+          <a
+            class="shot"
+            data-link="housingDemo"
+            rel="noopener"
+            aria-label="Open the Housing Price API demo"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i
+              ><span>huggingface.co/spaces/ANL2001/Housing_Price_API</span>
+            </div>
+            <img
+              src="assets/housing.jpg"
+              width="1440"
+              height="900"
+              alt="House Price Predictor app with sliders and dropdowns for size, quality, year and location."
+              loading="lazy"
+            />
+          </a>
+          <div class="p-body">
+            <p class="p-tag">Machine learning · API</p>
+            <h3>Housing Price API</h3>
+            <p>
+              My entry for Kaggle's House Prices competition. A stacking
+              ensemble of Gradient Boosting, CatBoost and Kernel Ridge, with
+              features I engineered like total square footage, house age and
+              total bathrooms. Afterwards I served it with FastAPI, saved every
+              prediction to PostgreSQL, packaged it with Docker, and put a
+              Gradio demo on Hugging Face.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>#16</dt>
+                <dd>of 4,000+ on the Kaggle leaderboard</dd>
+              </div>
+              <div>
+                <dt>8</dt>
+                <dd>engineered features</dd>
+              </div>
+              <div>
+                <dt>3</dt>
+                <dd>models stacked into one</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>CatBoost</li>
+              <li>scikit-learn</li>
+              <li>FastAPI</li>
+              <li>PostgreSQL</li>
+              <li>Docker</li>
+              <li>Gradio</li>
+            </ul>
+            <p class="links">
+              <a data-link="housingDemo" rel="noopener"
+                >Live demo <span aria-hidden="true">↗</span></a
+              ><a data-link="housingHuggingFace" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project flip" id="p-churn">
+          <a
+            class="shot"
+            data-link="churnDemo"
+            rel="noopener"
+            aria-label="Open the Bank Customer Churn dashboard"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i
+              ><span>bankcustomerchurn-anl.streamlit.app</span>
+            </div>
+            <img
+              src="assets/churn.jpg"
+              width="1440"
+              height="700"
+              alt="Bank Churn Analysis dashboard showing 9,997 customers, a 52% active rate, customers by tenure, and active versus inactive cardholders."
+              loading="lazy"
+            />
+          </a>
+          <div class="p-body">
+            <p class="p-tag">Analysis · Dashboard</p>
+            <h3>Bank Customer Churn</h3>
+            <p>
+              Two messy Excel sheets on 10,000 bank customers, merged and tested
+              to find what really drives churn. Age and number of products
+              mattered most. Salary and tenure had no effect, and every customer
+              without a credit card was inactive.
+            </p>
+            <p>
+              XGBoost had the best accuracy but missed most of the customers who
+              left, so I kept Logistic Regression. The dashboard flags anyone
+              above 70% churn risk.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>71%</dt>
+                <dd>of churners caught (vs 47% for XGBoost)</dd>
+              </div>
+              <div>
+                <dt>10K</dt>
+                <dd>customers analysed</dd>
+              </div>
+              <div>
+                <dt>70%</dt>
+                <dd>risk threshold for flagging</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>Pandas</li>
+              <li>SciPy</li>
+              <li>XGBoost</li>
+              <li>Logistic Regression</li>
+              <li>Streamlit</li>
+            </ul>
+            <p class="links">
+              <a data-link="churnDemo" rel="noopener"
+                >Live demo <span aria-hidden="true">↗</span></a
+              ><a data-link="churnGithub" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="p-click">
+          <a
+            class="shot"
+            data-link="clickDemo"
+            rel="noopener"
+            aria-label="Open the Click Analytics app"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i
+              ><span>clickanalyticsapp-anl.streamlit.app</span>
+            </div>
+            <img
+              src="assets/click-analytics.jpg"
+              width="1440"
+              height="860"
+              alt="Click Analytics app with a workflow guide in the sidebar and sections for data check, EDA and missing values."
+              loading="lazy"
+            />
+          </a>
+          <div class="p-body">
+            <p class="p-tag">Tooling · Streamlit</p>
+            <h3>Click Analytics</h3>
+            <p>
+              I kept rewriting the same EDA and preprocessing code for every
+              dataset, so I built this instead. Upload a CSV, explore it, fill
+              missing values, encode and scale, then train and compare models
+              with metrics and ROC curves. It checks the data at each step and
+              tells you what to fix.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>4</dt>
+                <dd>model libraries to train and compare</dd>
+              </div>
+              <div>
+                <dt>8</dt>
+                <dd>guided steps, from load to predict</dd>
+              </div>
+              <div>
+                <dt>0</dt>
+                <dd>lines of code needed</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>Streamlit</li>
+              <li>scikit-learn</li>
+              <li>XGBoost</li>
+              <li>LightGBM</li>
+              <li>CatBoost</li>
+            </ul>
+            <p class="links">
+              <a data-link="clickDemo" rel="noopener"
+                >Live demo <span aria-hidden="true">↗</span></a
+              ><a data-link="clickGithub" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="experience" class="block">
+        <header class="block-head">
+          <p class="kicker">02 · Experience</p>
+          <h2>Real data, real deadlines.</h2>
+        </header>
+        <dl class="rows-list jobs">
+          <div>
+            <dt>Jun – Aug 2026<small>Rangsit University</small></dt>
+            <dd>
+              <h4>Junior Data Analyst</h4>
+              <p>
+                Cleaned large, messy datasets in Python and Excel and fixed
+                inconsistencies between sources. Wrote scripts to replace manual
+                spreadsheet work, which <b>cut processing time by 20%</b>.
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt>Feb – Dec 2023<small>Myanmar Man-Power Company</small></dt>
+            <dd>
+              <h4>Office Associate Intern</h4>
+              <p>
+                Prepared the monthly income and profit-and-loss reports for
+                leadership. Wrote meeting minutes and candidate summaries for a
+                15-person hiring pipeline with 3 overseas hiring managers.
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="skills" class="block">
+        <header class="block-head">
+          <p class="kicker">03 · Skills</p>
+          <h2>What I use day to day.</h2>
+        </header>
+        <dl class="rows-list skills">
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, SQL, R, TypeScript</dd>
+          </div>
+          <div>
+            <dt>Machine learning</dt>
+            <dd>scikit-learn, XGBoost, LightGBM, CatBoost, TensorFlow</dd>
+          </div>
+          <div>
+            <dt>Data &amp; analysis</dt>
+            <dd>Pandas, NumPy, SciPy, Matplotlib, Excel, Jupyter</dd>
+          </div>
+          <div>
+            <dt>Apps &amp; deployment</dt>
+            <dd>Streamlit, FastAPI, PostgreSQL, Docker, Git, React, D3.js</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="about" class="block">
+        <header class="block-head">
+          <p class="kicker">04 · About</p>
+          <h2>From Myanmar, studying in Thailand.</h2>
+        </header>
+        <div class="about-grid">
+          <div class="prose">
+            <p>
+              I'm a Computer Science student at Rangsit University, graduating
+              in 2027. Most of my time outside class goes into machine learning
+              projects.
+            </p>
+            <p>
+              The part I like most is finding out what the data is really saying
+              before I build anything. In my churn project, for example, the
+              tests showed that a customer's salary and tenure had no effect on
+              whether they left.
+            </p>
+            <p>
+              Before university I worked at a manpower company in Myanmar,
+              making the monthly financial reports for management. It taught me
+              that a number only helps if the person reading it understands it.
+              I speak Burmese, English and some Thai.
+            </p>
+          </div>
+          <ol class="timeline">
+            <li>
+              <span>2024–27</span>
+              <div>
+                <b>B.Sc. Computer Science</b>Rangsit University. Machine
+                learning, big data analytics, databases, computer vision.
+              </div>
+            </li>
+            <li>
+              <span>Coursera</span>
+              <div>
+                <b>Machine Learning Specialization</b>Plus Statistics &amp;
+                Probability for ML and Data Science.
+              </div>
+            </li>
+            <li>
+              <span>fCC</span>
+              <div>
+                <b>Data Analysis with Python</b>Plus Scientific Computing with
+                Python, freeCodeCamp.
+              </div>
+            </li>
+            <li>
+              <span>TOEIC</span>
+              <div><b>860 / 990</b>Listening &amp; Reading, CEFR B2.</div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" class="block contact">
+        <header class="block-head" style="max-width: none">
+          <p class="kicker">05 · Contact</p>
+          <h2>
+            Hiring for a data role?
+            <a href="mailto:aungnyilatt21@gmail.com"
+              >Email me<span class="dot">.</span></a
+            >
+          </h2>
+        </header>
+        <p class="contact-links">
+          <a href="mailto:aungnyilatt21@gmail.com">aungnyilatt21@gmail.com</a>
+          <a data-link="linkedin" rel="noopener"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          >
+          <a data-link="github" rel="noopener"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+          <a data-link="resume" rel="noopener"
+            >Résumé (PDF) <span aria-hidden="true">↗</span></a
+          >
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Aung Nyi Latt</span>
+      <span>Burmese · English · Thai</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script>
+      // Edit links here. Any link left as "" is hidden automatically.
+      var LINKS = {
+        linkedin: "https://linkedin.com/in/aung-nyi-latt",
+        github: "https://github.com/AUNGNYILATT421",
+        resume:
+          "https://drive.google.com/file/d/1EQSvxt8eFtzy7oix0S-9rKm-XHQh8O8w/view?usp=sharing",
+        housingDemo: "https://huggingface.co/spaces/ANL2001/Housing_Price_API",
+        housingHuggingFace:
+          "https://huggingface.co/spaces/ANL2001/Housing_Price_API/tree/main",
+        churnDemo: "https://bankcustomerchurn-anl.streamlit.app/",
+        churnGithub: "https://github.com/AUNGNYILATT421/Bank_Customer_Churn",
+        clickDemo: "https://clickanalyticsapp-anl.streamlit.app/",
+        clickGithub: "https://github.com/AUNGNYILATT421/Click_Analytics_App",
+      };
+
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+
+        document.querySelectorAll("[data-link]").forEach(function (el) {
+          var url = LINKS[el.dataset.link];
+          if (url) {
+            el.href = url;
+            if (/^https?:/.test(url)) el.target = "_blank";
+          } else if (el.classList.contains("shot")) {
+            var div = document.createElement("div");
+            div.className = el.className;
+            while (el.firstChild) div.appendChild(el.firstChild);
+            el.replaceWith(div);
+          } else {
+            el.remove();
+          }
+        });
+
+        // Theme toggle: follows the system until the visitor chooses.
+        document.getElementById("theme").addEventListener("click", function () {
+          var cur =
+            root.dataset.theme ||
+            (matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+          var next = cur === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        var targets = document.querySelectorAll(
+          ".block-head, .project, .rows-list > div, .about-grid > *, .contact-links",
+        );
+        if (!("IntersectionObserver" in window)) return;
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        targets.forEach(function (el) {
+          el.classList.add("reveal");
+          obs.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>
