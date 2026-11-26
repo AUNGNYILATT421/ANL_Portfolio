@@ -916,7 +916,7 @@
         <div class="score" aria-label="Results from my projects, drawn as bars">
           <div class="score-head">
             <span class="score-title">eval · portfolio.score()</span>
-            <span class="score-meta">6 metrics · all real</span>
+            <span class="score-meta">7 metrics · all real</span>
           </div>
           <div class="score-axis" aria-hidden="true">
             <span></span
@@ -931,6 +931,15 @@
                 ><span class="r-name">housing-price-api</span
                 ><span class="r-bar"><i></i></span
                 ><span class="r-val"><b>#16</b> <span>/ 4,000+</span></span></a
+              >
+            </li>
+            <li>
+              <a class="row c" href="#p-movie" style="--v: 46.7; --d: 1"
+                ><span class="r-name">movie · zero-shot</span
+                ><span class="r-bar"><i></i></span
+                ><span class="r-val"
+                  ><b>46.7%</b> <span>genre acc.</span></span
+                ></a
               >
             </li>
             <li>
@@ -981,10 +990,77 @@
       <section id="work" class="block">
         <header class="block-head">
           <p class="kicker">01 · Selected work</p>
-          <h2>Three projects, all live. Open any of them.</h2>
+          <h2>Four projects, all live. Open any of them.</h2>
         </header>
 
-        <article class="project" id="p-housing">
+        <article class="project" id="p-movie">
+          <a
+            class="shot"
+            data-link="movieDemo"
+            rel="noopener"
+            aria-label="Open the Semantic Movie Recommender demo"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i
+              ><span>huggingface.co/spaces/ANL2001/Movie_Recommender</span>
+            </div>
+            <img
+              src="assets/movie-recommender.jpg"
+              width="1440"
+              height="840"
+              alt="Semantic Movie Recommender returning Waking Life, Altered States, Paprika and Inception for the query 'A heist that takes place inside people's dreams'."
+              loading="lazy"
+            />
+          </a>
+          <div class="p-body">
+            <p class="p-tag">NLP · Vector search</p>
+            <h3>Semantic Movie Recommender</h3>
+            <p>
+              Describe a movie you're in the mood for, like “a heist that takes
+              place inside people's dreams”, and it finds the closest films by
+              meaning rather than keywords. I cleaned a 1.5M-title TMDB dump
+              down to 11,569 films, embedded each one with Sentence Transformers
+              and stored them in ChromaDB.
+            </p>
+            <p>
+              Every overview is also scored for emotion sentence by sentence, so
+              results can be sorted by tone. I tried zero-shot genre labelling
+              too. It beat chance by a lot but wasn't reliable enough, so TMDB's
+              own genres stay the source of truth.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>11.5K</dt>
+                <dd>films, cleaned from 1.5M titles</dd>
+              </div>
+              <div>
+                <dt>25K</dt>
+                <dd>sentences scored for emotion</dd>
+              </div>
+              <div>
+                <dt>46.7%</dt>
+                <dd>zero-shot genre accuracy (chance is 11%)</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>Sentence Transformers</li>
+              <li>ChromaDB</li>
+              <li>LangChain</li>
+              <li>Transformers</li>
+              <li>PyTorch</li>
+              <li>Gradio</li>
+            </ul>
+            <p class="links">
+              <a data-link="movieDemo" rel="noopener"
+                >Live demo <span aria-hidden="true">↗</span></a
+              ><a data-link="movieCode" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project flip" id="p-housing">
           <a
             class="shot"
             data-link="housingDemo"
@@ -1046,7 +1122,7 @@
           </div>
         </article>
 
-        <article class="project flip" id="p-churn">
+        <article class="project" id="p-churn">
           <a
             class="shot"
             data-link="churnDemo"
@@ -1110,7 +1186,7 @@
           </div>
         </article>
 
-        <article class="project" id="p-click">
+        <article class="project flip" id="p-click">
           <a
             class="shot"
             data-link="clickDemo"
@@ -1214,7 +1290,16 @@
           </div>
           <div>
             <dt>Machine learning</dt>
-            <dd>scikit-learn, XGBoost, LightGBM, CatBoost, TensorFlow</dd>
+            <dd>
+              scikit-learn, XGBoost, LightGBM, CatBoost, TensorFlow, PyTorch
+            </dd>
+          </div>
+          <div>
+            <dt>NLP &amp; search</dt>
+            <dd>
+              Hugging Face Transformers, Sentence Transformers, LangChain,
+              ChromaDB
+            </dd>
           </div>
           <div>
             <dt>Data &amp; analysis</dt>
@@ -1222,7 +1307,9 @@
           </div>
           <div>
             <dt>Apps &amp; deployment</dt>
-            <dd>Streamlit, FastAPI, PostgreSQL, Docker, Git, React, D3.js</dd>
+            <dd>
+              Streamlit, Gradio, FastAPI, PostgreSQL, Docker, Git, React, D3.js
+            </dd>
           </div>
         </dl>
       </section>
@@ -1327,6 +1414,9 @@
         churnGithub: "https://github.com/AUNGNYILATT421/Bank_Customer_Churn",
         clickDemo: "https://clickanalyticsapp-anl.streamlit.app/",
         clickGithub: "https://github.com/AUNGNYILATT421/Click_Analytics_App",
+        movieDemo: "https://huggingface.co/spaces/ANL2001/Movie_Recommender",
+        movieCode:
+          "https://huggingface.co/spaces/ANL2001/Movie_Recommender/tree/main",
       };
 
       (function () {
