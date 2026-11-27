@@ -608,6 +608,54 @@
         background-size: 0 2px;
       }
 
+      /* SQL panel (Telco project) */
+      .sql-body {
+        padding: 22px 22px 20px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--text);
+      }
+      .sql-code {
+        margin: 0;
+        white-space: pre;
+        overflow-x: auto;
+        line-height: 1.65;
+        color: var(--text);
+      }
+      .sql-code .k { color: var(--accent); font-weight: 500; }
+      .sql-code .f { color: var(--warm); }
+      .sql-code .c { color: var(--muted); }
+      .sql-out {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--line);
+        display: grid;
+        gap: 10px;
+      }
+      .sql-row {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 52px;
+        gap: 12px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .sql-row span:first-child { color: var(--muted); }
+      .sql-row b { text-align: right; font-weight: 700; }
+      .sql-row .bar {
+        height: 14px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--line) 45%, transparent);
+      }
+      .sql-row .bar i {
+        display: block;
+        height: 100%;
+        width: calc(var(--v) * 1%);
+        border-radius: 4px;
+        background: var(--warm);
+      }
+      .sql-note { margin-top: 4px; font-size: 11px; color: var(--muted); }
+
       /* Experience + skills rows */
       .rows-list > div {
         display: grid;
@@ -990,7 +1038,7 @@
       <section id="work" class="block">
         <header class="block-head">
           <p class="kicker">01 · Selected work</p>
-          <h2>Four projects, all live. Open any of them.</h2>
+          <h2>Six projects: four live apps, plus analysis in SQL and Excel.</h2>
         </header>
 
         <article class="project" id="p-movie">
@@ -1245,6 +1293,140 @@
             </p>
           </div>
         </article>
+
+        <article class="project" id="p-telco">
+          <a
+            class="shot"
+            data-link="telcoGithub"
+            rel="noopener"
+            aria-label="Open the Telco Churn SQL Analysis repository"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i><span>sqlite3 telco_churn.db</span>
+            </div>
+            <div class="sql-body">
+              <pre class="sql-code"><span class="c">-- Q2. How does churn differ by contract type?</span>
+<span class="k">SELECT</span> contract,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(100.0 * <span class="f">AVG</span>(churned), 1) <span class="k">AS</span> churn_rate_pct
+<span class="k">FROM</span> accounts
+<span class="k">GROUP BY</span> contract
+<span class="k">ORDER BY</span> churn_rate_pct <span class="k">DESC</span>;</pre>
+              <div class="sql-out" role="img" aria-label="Query result: month-to-month 42.7% churn, one year 11.3%, two year 2.8%.">
+                <div class="sql-row"><span>Month-to-month</span><span class="bar"><i style="--v: 42.7"></i></span><b>42.7%</b></div>
+                <div class="sql-row"><span>One year</span><span class="bar"><i style="--v: 11.3"></i></span><b>11.3%</b></div>
+                <div class="sql-row"><span>Two year</span><span class="bar"><i style="--v: 2.8"></i></span><b>2.8%</b></div>
+                <p class="sql-note">3 rows · churn rate by contract, 7,043 customers</p>
+              </div>
+            </div>
+          </a>
+          <div class="p-body">
+            <p class="p-tag">SQL · Analysis</p>
+            <h3>Telco Churn SQL Analysis</h3>
+            <p>
+              I loaded 7,043 telecom customers from a flat CSV into a SQLite
+              database I designed: three tables with keys and CHECK constraints,
+              a staging table for cleaning, and data quality checks before any
+              analysis. Then I answered eight business questions with CTEs,
+              window functions and EXISTS subqueries.
+            </p>
+            <p>
+              Month-to-month customers churn at 42.7%, against 2.8% on two-year
+              contracts. Among month-to-month internet customers, those with
+              tech support churn at 30.7% instead of 50.4%. That's a
+              correlation, not proof, so I suggested an A/B test to measure it.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>26.5%</dt>
+                <dd>churned, taking 30.5% of monthly revenue</dd>
+              </div>
+              <div>
+                <dt>72%</dt>
+                <dd>of lost revenue from month-to-month fiber</dd>
+              </div>
+              <div>
+                <dt>227</dt>
+                <dd>at-risk customers on a retention list</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>SQL</li>
+              <li>SQLite</li>
+              <li>CTEs</li>
+              <li>Window functions</li>
+              <li>Bash</li>
+            </ul>
+            <p class="links">
+              <a data-link="telcoGithub" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project flip" id="p-netflix">
+          <a
+            class="shot"
+            data-link="netflixGithub"
+            rel="noopener"
+            aria-label="Open the Netflix Movie Dataset Analysis repository"
+          >
+            <div class="shot-bar" aria-hidden="true">
+              <i></i><i></i><i></i
+              ><span>netflix-rotten-tomatoes-metacritic-imdb-analysis.xlsx</span>
+            </div>
+            <img
+              src="assets/netflix-dashboard.jpg"
+              width="937"
+              height="700"
+              alt="Netflix Excel dashboard with Category and Year slicers, donut charts for movies versus series, run time and trailer sites, and a monthly revenue chart."
+              loading="lazy"
+            />
+          </a>
+          <div class="p-body">
+            <p class="p-tag">Excel · Dashboard</p>
+            <h3>Netflix Movie Dataset Analysis</h3>
+            <p>
+              A three-page interactive Excel dashboard on 15,480 Netflix titles,
+              covering ratings, awards, box office and the people behind them. I
+              split multi-value fields like genres and actors into one row each,
+              and used Power Query to unpivot the score columns into one, so
+              every chart can switch metric with a single slicer.
+            </p>
+            <p>
+              Movies make up almost the whole catalogue, most titles run one to
+              two hours, and English is far ahead of Spanish, French and
+              Japanese.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>15.5K</dt>
+                <dd>titles analysed</dd>
+              </div>
+              <div>
+                <dt>3</dt>
+                <dd>linked dashboard pages</dd>
+              </div>
+              <div>
+                <dt>8</dt>
+                <dd>metrics to rank by, from box office to IMDb</dd>
+              </div>
+            </dl>
+            <ul class="chips">
+              <li>Excel</li>
+              <li>Power Query</li>
+              <li>PivotTables</li>
+              <li>PivotCharts</li>
+              <li>Slicers</li>
+            </ul>
+            <p class="links">
+              <a data-link="netflixGithub" rel="noopener"
+                >Code <span aria-hidden="true">↗</span></a
+              >
+            </p>
+          </div>
+        </article>
       </section>
 
       <section id="experience" class="block">
@@ -1286,7 +1468,7 @@
         <dl class="rows-list skills">
           <div>
             <dt>Languages</dt>
-            <dd>Python, SQL, R, TypeScript</dd>
+            <dd>Python, SQL (SQLite), R, TypeScript</dd>
           </div>
           <div>
             <dt>Machine learning</dt>
@@ -1303,7 +1485,10 @@
           </div>
           <div>
             <dt>Data &amp; analysis</dt>
-            <dd>Pandas, NumPy, SciPy, Matplotlib, Excel, Jupyter</dd>
+            <dd>
+              Pandas, NumPy, SciPy, Matplotlib, Excel (Power Query, PivotTables),
+              Jupyter
+            </dd>
           </div>
           <div>
             <dt>Apps &amp; deployment</dt>
@@ -1417,6 +1602,8 @@
         movieDemo: "https://huggingface.co/spaces/ANL2001/Movie_Recommender",
         movieCode:
           "https://huggingface.co/spaces/ANL2001/Movie_Recommender/tree/main",
+        telcoGithub: "https://github.com/AUNGNYILATT421/Telco-Churn-SQL-Analysis",
+        netflixGithub: "https://github.com/AUNGNYILATT421/Movie-Dataset-Analysis",
       };
 
       (function () {
