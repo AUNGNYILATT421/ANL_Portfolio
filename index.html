@@ -3,128 +3,142 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aung Nyi Latt · Data science</title>
+    <title>Aung Nyi Latt · Data analysis and machine learning</title>
     <meta
       name="description"
-      content="Aung Nyi Latt is a Computer Science student at Rangsit University, Thailand, building machine learning models and data apps with Python."
+      content="Aung Nyi Latt, Computer Science student at Rangsit University. Data analysis and machine learning projects, with the reasoning behind each decision."
     />
-    <meta property="og:title" content="Aung Nyi Latt · Data science" />
+    <meta
+      property="og:title"
+      content="Aung Nyi Latt · Data analysis and machine learning"
+    />
     <meta
       property="og:description"
-      content="Models, analysis and the apps around them. Python, scikit-learn, XGBoost, Streamlit, FastAPI."
+      content="Projects in churn analysis, semantic search, SQL and Excel, with the numbers explained."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0b0f12" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f12'/%3E%3Crect x='7' y='17' width='4' height='8' fill='%234fd1c5'/%3E%3Crect x='14' y='11' width='4' height='14' fill='%23f6b04b'/%3E%3Crect x='21' y='6' width='4' height='19' fill='%234fd1c5'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7f4ec'/%3E%3Crect x='7' y='18' width='4' height='7' fill='%23b9b2a6'/%3E%3Crect x='14' y='22' width='4' height='3' fill='%23b9b2a6'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23b4472a'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("theme");
-          if (t === "light" || t === "dark")
-            document.documentElement.dataset.theme = t;
-        } catch (e) {}
-      })();
-    </script>
     <style>
+      /* ---------- Tokens ---------- */
       :root {
-        --bg: #0b0f12;
-        --bg-2: #11171b;
-        --panel: #131a1f;
-        --line: #232d34;
-        --text: #e8edf0;
-        --muted: #9aa6ae;
-        --accent: #4fd1c5;
-        --accent-ink: #052421;
-        --warm: #f6b04b;
-        --cool: #8ab4ff;
-        --shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
-        --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-        --wrap: 1180px;
-        color-scheme: dark;
+        --paper: oklch(0.977 0.007 85);
+        --paper-2: oklch(0.952 0.01 85);
+        --ink: oklch(0.24 0.012 60);
+        --ink-2: oklch(0.4 0.012 60);
+        --ink-3: oklch(0.53 0.01 60);
+        --rule: oklch(0.875 0.01 80);
+        --bar: oklch(0.8 0.012 75);
+        --accent: oklch(0.52 0.15 38);
+
+        --serif:
+          "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
+          Georgia, serif;
+
+        /* 4px-based spacing scale */
+        --s1: 4px;
+        --s2: 8px;
+        --s3: 12px;
+        --s4: 16px;
+        --s5: 24px;
+        --s6: 32px;
+        --s7: 48px;
+        --s8: 64px;
+        --s9: 96px;
+        --s10: 128px;
+
+        --measure: 64ch;
+        --wide: 1080px;
       }
-      :root[data-theme="light"] {
-        --bg: #f6f6f1;
-        --bg-2: #eeede6;
-        --panel: #ffffff;
-        --line: #d8d8cd;
-        --text: #15191c;
-        --muted: #5a636b;
-        --accent: #0b766d;
-        --accent-ink: #ffffff;
-        --warm: #b2690a;
-        --cool: #2a62c4;
-        --shadow: 0 30px 70px -45px rgba(20, 24, 26, 0.45);
+      :root {
         color-scheme: light;
+        --leading: 1.55;
       }
-      @media (prefers-color-scheme: light) {
-        :root:not([data-theme="dark"]) {
-          --bg: #f6f6f1;
-          --bg-2: #eeede6;
-          --panel: #ffffff;
-          --line: #d8d8cd;
-          --text: #15191c;
-          --muted: #5a636b;
-          --accent: #0b766d;
-          --accent-ink: #ffffff;
-          --warm: #b2690a;
-          --cool: #2a62c4;
-          --shadow: 0 30px 70px -45px rgba(20, 24, 26, 0.45);
-          color-scheme: light;
+      /* Dark: follows the system unless the visitor picks a theme */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --leading: 1.6;
+          --paper: oklch(0.195 0.008 60);
+          --paper-2: oklch(0.235 0.009 60);
+          --ink: oklch(0.935 0.008 80);
+          --ink-2: oklch(0.8 0.01 80);
+          --ink-3: oklch(0.67 0.01 75);
+          --rule: oklch(0.34 0.01 60);
+          --bar: oklch(0.46 0.012 65);
+          --accent: oklch(0.74 0.13 45);
         }
       }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --leading: 1.6;
+        --paper: oklch(0.195 0.008 60);
+        --paper-2: oklch(0.235 0.009 60);
+        --ink: oklch(0.935 0.008 80);
+        --ink-2: oklch(0.8 0.01 80);
+        --ink-3: oklch(0.67 0.01 75);
+        --rule: oklch(0.34 0.01 60);
+        --bar: oklch(0.46 0.012 65);
+        --accent: oklch(0.74 0.13 45);
+      }
 
+      /* ---------- Base ---------- */
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
       html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 84px;
+        -webkit-text-size-adjust: 100%;
       }
       body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--display);
-        font-size: 17px;
-        line-height: 1.6;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.125rem; /* 18px: Newsreader runs small */
+        line-height: var(--leading);
+        font-optical-sizing: auto;
         -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
+        text-rendering: optimizeLegibility;
       }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background-image:
-          linear-gradient(var(--line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--line) 1px, transparent 1px);
-        background-size: 64px 64px;
-        opacity: 0.25;
-        mask-image: radial-gradient(
-          ellipse 90% 70% at 50% 0%,
-          #000 20%,
-          transparent 75%
-        );
-        -webkit-mask-image: radial-gradient(
-          ellipse 90% 70% at 50% 0%,
-          #000 20%,
-          transparent 75%
-        );
+      .theme-toggle {
+        font: inherit;
+        color: var(--ink-2);
+        background: none;
+        cursor: pointer;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        padding: 2px 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          color 150ms,
+          border-color 150ms;
       }
-      a {
-        color: inherit;
+      .theme-toggle:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .theme-toggle svg {
+        width: 14px;
+        height: 14px;
       }
       img {
         display: block;
@@ -135,1455 +149,1111 @@
       ol {
         list-style: none;
       }
+      p {
+        text-wrap: pretty;
+      }
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+        font-weight: 500;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+        transition: color 150ms;
+      }
+      a:hover {
+        color: var(--ink);
+      }
       :focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
-        border-radius: 4px;
+        border-radius: 2px;
       }
-      .skip {
-        position: absolute;
-        left: 16px;
-        top: -60px;
-        z-index: 20;
-        background: var(--accent);
-        color: var(--accent-ink);
-        padding: 10px 14px;
-        border-radius: 6px;
-        font-weight: 600;
-        text-decoration: none;
+      ::selection {
+        background: color-mix(in oklch, var(--accent) 22%, var(--paper));
+        color: var(--ink);
       }
-      .skip:focus {
-        top: 12px;
+      .num {
+        font-variant-numeric: lining-nums tabular-nums;
       }
 
-      /* Nav */
-      .nav-bar {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: color-mix(in srgb, var(--bg) 82%, transparent);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        max-width: var(--wrap);
+      .wrap {
+        max-width: var(--wide);
         margin: 0 auto;
-        padding: 18px 24px;
+        padding: 0 var(--s6);
       }
-      .brand {
+
+      /* ---------- Masthead ---------- */
+      .masthead {
         display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-right: auto;
-        font-family: var(--mono);
-        font-size: 14px;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--s5);
+        flex-wrap: wrap;
+        padding-top: var(--s6);
+        padding-bottom: var(--s5);
+        border-bottom: 1px solid var(--rule);
+        font-size: 1rem;
+      }
+      .masthead .home {
+        color: var(--ink);
+        text-decoration: none;
         font-weight: 500;
+      }
+      .masthead nav {
+        display: flex;
+        gap: var(--s5);
+        flex-wrap: wrap;
+      }
+      .masthead nav a {
+        color: var(--ink-2);
         text-decoration: none;
       }
-      .brand-mark {
-        display: flex;
-        align-items: flex-end;
-        gap: 3px;
-        height: 18px;
-      }
-      .brand-mark i {
-        display: block;
-        width: 5px;
-        border-radius: 1px;
-        background: var(--accent);
-      }
-      .brand-mark i:nth-child(1) {
-        height: 8px;
-      }
-      .brand-mark i:nth-child(2) {
-        height: 13px;
-        background: var(--warm);
-      }
-      .brand-mark i:nth-child(3) {
-        height: 18px;
-      }
-      .nav nav {
-        display: flex;
-        gap: 22px;
-      }
-      .nav nav a {
-        font-size: 14px;
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-      .nav nav a:hover {
-        color: var(--text);
-      }
-      .theme {
-        width: 44px;
-        height: 26px;
-        border-radius: 999px;
-        cursor: pointer;
-        flex-shrink: 0;
-        border: 1px solid var(--line);
-        background: var(--panel);
-        position: relative;
-      }
-      .theme-dot {
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: var(--accent);
-        transition: transform 0.25s ease;
-      }
-      :root[data-theme="light"] .theme-dot {
-        transform: translateX(18px);
-      }
-      @media (prefers-color-scheme: light) {
-        :root:not([data-theme="dark"]) .theme-dot {
-          transform: translateX(18px);
-        }
-      }
-
-      /* Hero */
-      .hero {
-        max-width: var(--wrap);
-        margin: 0 auto;
-        padding: 56px 24px 96px;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 56px;
-        align-items: center;
-      }
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--muted);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 6px 14px;
-        background: var(--panel);
-      }
-      .pulse {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
-        animation: pulse 2.2s infinite;
-      }
-      @keyframes pulse {
-        70% {
-          box-shadow: 0 0 0 9px transparent;
-        }
-        100% {
-          box-shadow: 0 0 0 0 transparent;
-        }
-      }
-      h1 {
-        margin-top: 22px;
-        font-size: clamp(56px, 9vw, 128px);
-        line-height: 0.92;
-        letter-spacing: -0.045em;
-        font-weight: 700;
-      }
-      h1 .line {
-        display: block;
-      }
-      .dot {
+      .masthead nav a:hover {
         color: var(--accent);
       }
-      .lede {
-        margin-top: 26px;
-        font-size: clamp(20px, 2.1vw, 26px);
-        line-height: 1.35;
+
+      /* ---------- Intro ---------- */
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: var(--s8);
+        align-items: start;
+        padding: var(--s9) 0 var(--s9);
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5.2vw, 3.75rem);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
         font-weight: 500;
-        max-width: 22em;
       }
-      .sub {
-        margin-top: 14px;
-        color: var(--muted);
-        max-width: 30em;
+      .lede {
+        margin-top: var(--s5);
+        font-size: clamp(1.3rem, 2vw, 1.55rem);
+        line-height: 1.35;
+        max-width: 26ch;
+        color: var(--ink);
       }
-      .cta {
-        margin-top: 30px;
+      .intro-text p.plain {
+        margin-top: var(--s4);
+        color: var(--ink-2);
+        max-width: 44ch;
+      }
+      .contact-line {
+        margin-top: var(--s5);
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        min-height: 46px;
-        padding: 0 20px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--panel);
-        font-weight: 600;
-        font-size: 15px;
-        text-decoration: none;
-        transition:
-          transform 0.2s,
-          border-color 0.2s;
-      }
-      .btn:hover {
-        transform: translateY(-2px);
-        border-color: var(--accent);
-      }
-      .btn.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-ink);
+        gap: var(--s2) var(--s5);
+        font-size: 1rem;
       }
 
-      /* Score panel */
-      .score {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 20px 20px 18px;
-        box-shadow: var(--shadow);
-        font-family: var(--mono);
+      /* Chart figure (personal visual) */
+      .figure {
+        background: var(--paper-2);
+        border-radius: 4px;
+        padding: var(--s5) var(--s5) var(--s4);
       }
-      .score-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 12.5px;
+      .figure h2 {
+        font-size: 1.0625rem;
+        line-height: 1.3;
+        font-weight: 600;
       }
-      .score-title {
-        font-weight: 500;
-      }
-      .score-meta {
-        color: var(--muted);
-      }
-      .score-axis {
-        display: grid;
-        grid-template-columns: 150px minmax(0, 1fr) 118px;
-        column-gap: 12px;
-        margin: 16px 6px 6px;
-        padding-bottom: 6px;
-        border-bottom: 1px dashed var(--line);
-        font-size: 10.5px;
-        color: var(--muted);
-      }
-      .score-axis .ticks {
-        display: flex;
-        justify-content: space-between;
-      }
-      .rows li + li {
+      .figure .unit {
+        font-size: 0.9375rem;
+        color: var(--ink-3);
         margin-top: 2px;
       }
-      .row {
-        display: grid;
-        grid-template-columns: 150px minmax(0, 1fr) 118px;
-        column-gap: 12px;
-        align-items: center;
-        padding: 7px 6px;
-        border-radius: 6px;
-        text-decoration: none;
-        transition: background 0.15s;
-      }
-      .row:hover {
-        background: var(--bg-2);
-      }
-      .r-name {
-        font-size: 12px;
-        color: var(--muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .row:hover .r-name {
-        color: var(--text);
-      }
-      .r-bar {
+      .chart {
+        margin-top: var(--s5);
         position: relative;
-        height: 20px;
-        background: color-mix(in srgb, var(--line) 45%, transparent);
-        border-radius: 4px;
-        overflow: hidden;
+        font-size: 0.9375rem;
       }
-      .r-bar i {
+      .chart-row {
+        display: grid;
+        grid-template-columns: 6.6em minmax(0, 1fr) 3.6em;
+        align-items: center;
+        gap: var(--s3);
+        padding: 7px 0;
+      }
+      .chart-row .lbl {
+        color: var(--ink-2);
+      }
+      .chart-row .lbl small {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--ink-3);
+        line-height: 1.2;
+      }
+      .chart-row .track {
+        position: relative;
+        height: 18px;
+      }
+      .chart-row .track i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--v) * 1%);
+        background: var(--bar);
+      }
+      .chart-row.hl .track i {
+        background: var(--accent);
+      }
+      .chart-row .val {
+        text-align: right;
+      }
+      .chart-row.hl .val {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .ref {
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 0;
-        width: calc(var(--v) * 1%);
-        border-radius: 4px;
-        background: var(--accent);
-        transform-origin: left center;
-        animation: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        animation-delay: calc(var(--d) * 90ms + 200ms);
+        left: calc(
+          6.6em + var(--s3) + (100% - 6.6em - 3.6em - 2 * var(--s3)) * 0.204
+        );
+        border-left: 1px dashed var(--ink-3);
+        pointer-events: none;
       }
-      .row.b .r-bar i {
-        background: var(--warm);
-      }
-      .row.c .r-bar i {
-        background: var(--cool);
-      }
-      .row.dim .r-bar i {
-        background: var(--muted);
-        opacity: 0.55;
-      }
-      @keyframes grow {
-        from {
-          transform: scaleX(0);
-        }
-        to {
-          transform: scaleX(1);
-        }
-      }
-      .r-val {
-        font-size: 11.5px;
+      .ref span {
+        position: absolute;
+        top: -1.6em;
+        left: 4px;
         white-space: nowrap;
+        font-size: 0.875em;
+        color: var(--ink-3);
       }
-      .r-val b {
-        font-weight: 700;
-      }
-      .r-val span {
-        color: var(--muted);
-      }
-      .score-foot {
-        margin-top: 14px;
-        font-family: var(--display);
-        font-size: 13.5px;
-        color: var(--muted);
+      .figure figcaption {
+        margin-top: var(--s4);
+        font-size: 0.9375rem;
         line-height: 1.45;
+        color: var(--ink-2);
       }
 
-      /* Blocks */
-      .block {
-        max-width: var(--wrap);
-        margin: 0 auto;
-        padding: 88px 24px;
-        border-top: 1px solid var(--line);
+      /* ---------- Sections ---------- */
+      .section {
+        padding-top: var(--s9);
       }
-      .block-head {
-        margin-bottom: 48px;
-        max-width: 760px;
-      }
-      .kicker {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--accent);
-        letter-spacing: 0.04em;
-      }
-      h2 {
-        margin-top: 12px;
-        font-size: clamp(30px, 4.2vw, 52px);
-        line-height: 1.06;
-        letter-spacing: -0.03em;
-        font-weight: 700;
-      }
-      h3 {
-        font-size: clamp(24px, 2.6vw, 34px);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-      }
-
-      /* Projects */
-      .project {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        gap: 48px;
-        align-items: center;
-        padding: 36px 0;
-      }
-      .project + .project {
-        border-top: 1px dashed var(--line);
-      }
-      .project.flip .shot {
-        order: 2;
-      }
-      .shot {
-        display: block;
-        text-decoration: none;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        overflow: hidden;
-        background: var(--panel);
-        box-shadow: var(--shadow);
-        transition: transform 0.35s ease;
-      }
-      .shot-bar {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 9px 12px;
-        background: var(--bg-2);
-        border-bottom: 1px solid var(--line);
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .shot-bar i {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--line);
-      }
-      .shot-bar span {
-        margin-left: 8px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .project:hover .shot {
-        transform: translateY(-4px) rotate(-0.4deg);
-      }
-      .project.flip:hover .shot {
-        transform: translateY(-4px) rotate(0.4deg);
-      }
-      .p-tag {
-        font-family: var(--mono);
-        font-size: 12.5px;
-        color: var(--muted);
-        margin-bottom: 8px;
-      }
-      .p-body > p:not(.p-tag):not(.links) {
-        margin-top: 14px;
-        color: var(--muted);
-      }
-      .facts {
-        margin-top: 22px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-        border-top: 1px solid var(--line);
-        padding-top: 16px;
-      }
-      .facts dt {
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: var(--accent);
-        line-height: 1.1;
-      }
-      .facts dd {
-        font-size: 13.5px;
-        color: var(--muted);
-        line-height: 1.35;
-        margin-top: 4px;
-      }
-      .chips {
-        margin-top: 20px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .chips li {
-        font-family: var(--mono);
-        font-size: 12px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 4px 11px;
-        color: var(--muted);
-      }
-      .links {
-        margin-top: 22px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 22px;
-      }
-      .links a,
-      .contact-links a {
-        font-weight: 600;
-        text-decoration: none;
-        padding-bottom: 2px;
-        background: linear-gradient(var(--accent), var(--accent)) left bottom /
-          100% 2px no-repeat;
-        transition:
-          background-size 0.25s,
-          color 0.2s;
-      }
-      .links a:hover,
-      .contact-links a:hover {
-        color: var(--accent);
-        background-size: 0 2px;
-      }
-
-      /* SQL panel (Telco project) */
-      .sql-body {
-        padding: 22px 22px 20px;
-        font-family: var(--mono);
-        font-size: 12.5px;
-        color: var(--text);
-      }
-      .sql-code {
-        margin: 0;
-        white-space: pre;
-        overflow-x: auto;
-        line-height: 1.65;
-        color: var(--text);
-      }
-      .sql-code .k { color: var(--accent); font-weight: 500; }
-      .sql-code .f { color: var(--warm); }
-      .sql-code .c { color: var(--muted); }
-      .sql-out {
-        margin-top: 18px;
-        padding-top: 16px;
-        border-top: 1px dashed var(--line);
-        display: grid;
-        gap: 10px;
-      }
-      .sql-row {
-        display: grid;
-        grid-template-columns: 120px minmax(0, 1fr) 52px;
-        gap: 12px;
-        align-items: center;
-        font-size: 12px;
-      }
-      .sql-row span:first-child { color: var(--muted); }
-      .sql-row b { text-align: right; font-weight: 700; }
-      .sql-row .bar {
-        height: 14px;
-        border-radius: 4px;
-        overflow: hidden;
-        background: color-mix(in srgb, var(--line) 45%, transparent);
-      }
-      .sql-row .bar i {
-        display: block;
-        height: 100%;
-        width: calc(var(--v) * 1%);
-        border-radius: 4px;
-        background: var(--warm);
-      }
-      .sql-note { margin-top: 4px; font-size: 11px; color: var(--muted); }
-
-      /* Experience + skills rows */
-      .rows-list > div {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
-        gap: 24px;
-        padding: 22px 0;
-        border-top: 1px solid var(--line);
-      }
-      .rows-list > div:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-      .rows-list dt {
-        font-family: var(--mono);
-        font-size: 13.5px;
-        color: var(--accent);
-        padding-top: 4px;
-      }
-      .rows-list dt small {
-        display: block;
-        color: var(--muted);
-        font-size: 12.5px;
-        margin-top: 4px;
-      }
-      .skills dd {
-        font-size: clamp(18px, 2vw, 23px);
-        font-weight: 500;
-        line-height: 1.35;
-      }
-      .jobs h4 {
-        font-size: clamp(20px, 2vw, 24px);
-        font-weight: 600;
+      .section > h2 {
+        font-size: 1.75rem;
+        line-height: 1.15;
         letter-spacing: -0.01em;
+        padding-bottom: var(--s3);
+        border-bottom: 1px solid var(--ink);
+        margin-bottom: var(--s7);
+      }
+      .section-note {
+        color: var(--ink-2);
+        max-width: var(--measure);
+        margin: calc(-1 * var(--s5)) 0 var(--s7);
+      }
+
+      /* Featured projects */
+      .feature {
+        padding-bottom: var(--s8);
+      }
+      .feature + .feature {
+        padding-top: var(--s8);
+        border-top: 1px solid var(--rule);
+      }
+      .feature-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--s5);
+        flex-wrap: wrap;
+      }
+      .feature h3 {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+      }
+      .feature .links {
+        display: flex;
+        gap: var(--s5);
+        font-size: 1rem;
+      }
+      .feature .summary {
+        margin-top: var(--s2);
+        font-size: 1.25rem;
+        color: var(--ink-2);
+        font-style: italic;
+        max-width: 48ch;
+      }
+      .feature-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--s7);
+        margin-top: var(--s6);
+        align-items: start;
+      }
+      .pdr div {
+        display: grid;
+        grid-template-columns: 6.5em minmax(0, 1fr);
+        gap: var(--s4);
+        padding: var(--s3) 0;
+        border-top: 1px solid var(--rule);
+      }
+      .pdr div:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .pdr dt {
+        font-size: 0.9375rem;
+        color: var(--ink-3);
+        padding-top: 2px;
+      }
+      .pdr dd {
+        max-width: 46ch;
+      }
+
+      .keynum {
+        margin-top: var(--s5);
+        padding-top: var(--s4);
+        border-top: 1px solid var(--ink);
+        max-width: 52ch;
+      }
+      .keynum strong {
+        display: block;
+        font-size: 2.5rem;
+        line-height: 1;
+        font-weight: 500;
+        color: var(--accent);
+        letter-spacing: -0.01em;
+        margin-bottom: var(--s2);
+      }
+      .keynum span {
+        color: var(--ink-2);
+      }
+
+      /* Evidence table */
+      .evidence {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 1rem;
+      }
+      caption {
+        caption-side: bottom;
+        text-align: left;
+        margin-top: var(--s3);
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        color: var(--ink-2);
+      }
+      th,
+      td {
+        padding: var(--s3) var(--s3);
+        text-align: right;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: bottom;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+      thead th {
+        font-weight: 400;
+        font-size: 0.875rem;
+        color: var(--ink-3);
+        line-height: 1.25;
+        border-bottom: 1px solid var(--ink);
+      }
+      tbody th {
+        font-weight: 400;
+      }
+      tbody th small {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--ink-3);
+      }
+      tr.chosen th,
+      tr.chosen td {
+        font-weight: 600;
+      }
+      td.hl {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      tr.baseline th,
+      tr.baseline td {
+        color: var(--ink-3);
+      }
+
+      .shot {
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--paper-2);
+      }
+      .shot-caption {
+        margin-top: var(--s3);
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        color: var(--ink-2);
+      }
+
+      /* More projects */
+      .more li {
+        display: grid;
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 15rem);
+        gap: var(--s6);
+        padding: var(--s5) 0;
+        border-top: 1px solid var(--rule);
+      }
+      .more li:first-child,
+      .jobs li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .more li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+      .more h3 {
+        font-size: 1.25rem;
         line-height: 1.25;
       }
-      .jobs h4 span {
-        color: var(--muted);
-        font-weight: 500;
+      .more .kind {
+        display: block;
+        font-size: 0.9375rem;
+        color: var(--ink-3);
+        margin-top: 2px;
+      }
+      .more .links {
+        display: flex;
+        gap: var(--s4);
+        margin-top: var(--s2);
+        font-size: 0.9375rem;
+      }
+      .more p {
+        color: var(--ink-2);
+        max-width: 52ch;
+      }
+      .more .fact {
+        font-size: 1rem;
+        color: var(--ink);
+      }
+      .more .fact b {
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      /* Experience */
+      .jobs li {
+        display: grid;
+        grid-template-columns: 12rem minmax(0, 1fr);
+        gap: var(--s6);
+        padding: var(--s5) 0;
+        border-top: 1px solid var(--rule);
+      }
+      .jobs li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+      .jobs .when {
+        color: var(--ink-3);
+        font-size: 1rem;
+      }
+      .jobs h3 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      .jobs h3 span {
+        color: var(--ink-2);
+        font-weight: 400;
       }
       .jobs p {
-        margin-top: 8px;
-        color: var(--muted);
-        max-width: 40em;
+        margin-top: var(--s2);
+        color: var(--ink-2);
+        max-width: var(--measure);
       }
-      .jobs p b {
-        color: var(--text);
+
+      /* Tools table */
+      .tools td,
+      .tools th {
+        text-align: left;
+        vertical-align: top;
+        padding: var(--s4) var(--s5) var(--s4) 0;
+      }
+      .tools tbody th {
         font-weight: 600;
+        width: 10rem;
+      }
+      .tools td:last-child {
+        color: var(--ink-2);
+        width: 34%;
+        padding-right: 0;
       }
 
       /* About */
-      .about-grid {
+      .about {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-        gap: 56px;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--s8);
       }
-      .prose p + p {
-        margin-top: 16px;
+      .about .prose p + p {
+        margin-top: var(--s4);
       }
-      .prose p {
-        color: var(--muted);
+      .about .prose p {
+        max-width: var(--measure);
       }
-      .prose p:first-child {
-        color: var(--text);
-        font-size: 19px;
+      .facts-list div {
+        padding: var(--s3) 0;
+        border-top: 1px solid var(--rule);
       }
-      .timeline li {
-        display: grid;
-        grid-template-columns: 84px minmax(0, 1fr);
-        gap: 16px;
-        padding: 16px 0;
-        border-top: 1px solid var(--line);
+      .facts-list div:last-child {
+        border-bottom: 1px solid var(--rule);
       }
-      .timeline li:last-child {
-        border-bottom: 1px solid var(--line);
+      .facts-list dt {
+        font-size: 0.9375rem;
+        color: var(--ink-3);
       }
-      .timeline span {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--accent);
-        padding-top: 3px;
-      }
-      .timeline div {
-        color: var(--muted);
-        font-size: 15.5px;
-      }
-      .timeline div b {
-        display: block;
-        color: var(--text);
-        font-size: 17px;
-        font-weight: 600;
+      .facts-list dd {
+        font-size: 1rem;
       }
 
-      /* Contact */
-      .contact h2 {
-        font-size: clamp(36px, 6.4vw, 84px);
-        max-width: 14em;
+      /* Contact + footer */
+      .contact p.big {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.25;
+        max-width: 30ch;
       }
-      .contact h2 a {
-        text-decoration: none;
-        color: var(--accent);
-        white-space: nowrap;
+      .contact .contact-line {
+        margin-top: var(--s4);
       }
-      .contact h2 a .dot {
-        color: var(--text);
-      }
-      .contact h2 a:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 3px;
-        text-underline-offset: 8px;
-      }
-      .contact-links {
-        margin-top: 36px;
+      footer {
+        margin-top: var(--s9);
+        padding: var(--s5) 0 var(--s7);
+        border-top: 1px solid var(--rule);
+        font-size: 0.9375rem;
+        color: var(--ink-3);
         display: flex;
-        flex-wrap: wrap;
-        gap: 14px 32px;
-        font-family: var(--mono);
-        font-size: 15px;
-      }
-
-      .foot {
-        max-width: var(--wrap);
-        margin: 0 auto;
-        padding: 28px 24px 44px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        flex-wrap: wrap;
         justify-content: space-between;
-        gap: 12px;
-        font-family: var(--mono);
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-      .foot a {
-        text-decoration: none;
-      }
-      .foot a:hover {
-        color: var(--text);
+        flex-wrap: wrap;
+        gap: var(--s3);
       }
 
-      .js .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
-      }
-      .js .reveal.in {
-        opacity: 1;
-        transform: none;
-      }
-
-      @media (max-width: 980px) {
-        .hero {
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .intro {
           grid-template-columns: 1fr;
-          gap: 44px;
-          padding-top: 36px;
-          padding-bottom: 72px;
+          gap: var(--s7);
+          padding: var(--s8) 0;
         }
-        .project,
-        .about-grid {
+        .feature-body,
+        .about {
           grid-template-columns: 1fr;
-          gap: 28px;
+          gap: var(--s6);
         }
-        .project.flip .shot {
-          order: 0;
-        }
-        .rows-list > div {
+        .more li {
           grid-template-columns: 1fr;
-          gap: 6px;
+          gap: var(--s2);
+        }
+        .jobs li {
+          grid-template-columns: 1fr;
+          gap: var(--s1);
         }
       }
-      @media (max-width: 640px) {
+      @media (max-width: 600px) {
+        .wrap {
+          padding: 0 var(--s4);
+        }
         body {
-          font-size: 16px;
+          font-size: 1.0625rem;
         }
-        .nav {
-          padding: 14px 16px;
-          gap: 14px;
+        .section {
+          padding-top: var(--s8);
         }
-        .nav nav {
-          display: none;
+        .section > h2 {
+          margin-bottom: var(--s6);
         }
-        .hero,
-        .block {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
-        .block {
-          padding-top: 64px;
-          padding-bottom: 64px;
-        }
-        .block-head {
-          margin-bottom: 32px;
-        }
-        .facts {
+        .pdr div {
           grid-template-columns: 1fr;
-          gap: 10px;
+          gap: 2px;
         }
-        .facts > div {
+        .tools tbody th {
+          width: auto;
+        }
+        .tools tr {
           display: grid;
-          grid-template-columns: 92px 1fr;
-          align-items: baseline;
-          gap: 10px;
+          grid-template-columns: 1fr;
+          padding: var(--s3) 0;
+          border-bottom: 1px solid var(--rule);
         }
-        .facts dd {
-          margin-top: 0;
+        .tools td,
+        .tools th {
+          border: 0;
+          padding: 2px 0;
+          width: auto !important;
         }
-        .score {
-          padding: 16px 12px 14px;
-        }
-        .score-axis {
+        .tools thead {
           display: none;
         }
-        .row {
-          grid-template-columns: 1fr auto;
-          row-gap: 5px;
-          padding: 8px 4px;
+        .chart-row {
+          grid-template-columns: 5.6em minmax(0, 1fr) 3.4em;
         }
-        .r-bar {
-          grid-column: 1 / -1;
-          grid-row: 2;
-          height: 14px;
+        .ref {
+          left: calc(
+            5.6em + var(--s3) + (100% - 5.6em - 3.4em - 2 * var(--s3)) * 0.204
+          );
         }
-        .r-name {
-          color: var(--text);
-        }
-        .cta .btn {
-          flex: 1 1 auto;
-          justify-content: center;
-        }
-        .contact h2 a {
-          white-space: normal;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-        .js .reveal {
-          opacity: 1;
-          transform: none;
+        th,
+        td {
+          padding: var(--s2);
         }
       }
     </style>
   </head>
   <body>
-    <a class="skip" href="#work">Skip to work</a>
-
-    <div class="nav-bar">
-      <header class="nav">
-        <a class="brand" href="#top" aria-label="Aung Nyi Latt, home">
-          <span class="brand-mark" aria-hidden="true"
-            ><i></i><i></i><i></i
-          ></span>
-          <span>aung.nyi.latt</span>
-        </a>
+    <div class="wrap">
+      <header class="masthead">
+        <a class="home" href="#top">Aung Nyi Latt</a>
         <nav aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
+          <a href="#tools">Tools</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
-        </nav>
-        <button
-          class="theme"
-          type="button"
-          id="theme"
-          aria-label="Switch colour theme"
-        >
-          <span class="theme-dot" aria-hidden="true"></span>
-        </button>
-      </header>
-    </div>
-
-    <main id="top">
-      <section class="hero">
-        <div>
-          <p class="eyebrow">
-            <span class="pulse" aria-hidden="true"></span>Open to Data &amp; AI
-            internships
-          </p>
-          <h1>
-            <span class="line">Aung Nyi</span>
-            <span class="line">Latt<span class="dot">.</span></span>
-          </h1>
-          <p class="lede">
-            I work with data. I clean it, test what's actually in it, and build
-            models and apps people can try.
-          </p>
-          <p class="sub">
-            Computer Science student at Rangsit University, Pathum Thani. Top 16
-            of 4,000+ in Kaggle's House Prices competition.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#work">See the work</a>
-            <a class="btn" data-link="github" rel="noopener">GitHub</a>
-            <a class="btn" href="mailto:aungnyilatt21@gmail.com">Email me</a>
-          </div>
-        </div>
-
-        <div class="score" aria-label="Results from my projects, drawn as bars">
-          <div class="score-head">
-            <span class="score-title">eval · portfolio.score()</span>
-            <span class="score-meta">7 metrics · all real</span>
-          </div>
-          <div class="score-axis" aria-hidden="true">
-            <span></span
-            ><span class="ticks"
-              ><span>0</span><span>25</span><span>50</span><span>75</span
-              ><span>100</span></span
-            ><span></span>
-          </div>
-          <ol class="rows">
-            <li>
-              <a class="row" href="#p-housing" style="--v: 99.6; --d: 0"
-                ><span class="r-name">housing-price-api</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"><b>#16</b> <span>/ 4,000+</span></span></a
-              >
-            </li>
-            <li>
-              <a class="row c" href="#p-movie" style="--v: 46.7; --d: 1"
-                ><span class="r-name">movie · zero-shot</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"
-                  ><b>46.7%</b> <span>genre acc.</span></span
-                ></a
-              >
-            </li>
-            <li>
-              <a class="row b" href="#p-churn" style="--v: 71; --d: 1"
-                ><span class="r-name">churn · logreg</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"><b>71%</b> <span>recall</span></span></a
-              >
-            </li>
-            <li>
-              <a class="row dim" href="#p-churn" style="--v: 47; --d: 2"
-                ><span class="r-name">churn · xgboost</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"><b>47%</b> <span>recall</span></span></a
-              >
-            </li>
-            <li>
-              <a class="row dim" href="#p-churn" style="--v: 86; --d: 3"
-                ><span class="r-name">churn · xgboost</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"><b>86%</b> <span>accuracy</span></span></a
-              >
-            </li>
-            <li>
-              <a class="row c" href="#experience" style="--v: 20; --d: 4"
-                ><span class="r-name">data-cleaning</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"
-                  ><b>20%</b> <span>time saved</span></span
-                ></a
-              >
-            </li>
-            <li>
-              <a class="row c" href="#about" style="--v: 86.9; --d: 5"
-                ><span class="r-name">toeic</span
-                ><span class="r-bar"><i></i></span
-                ><span class="r-val"><b>860</b> <span>/ 990</span></span></a
-              >
-            </li>
-          </ol>
-          <p class="score-foot">
-            Every bar is a real result, on a 0–100 scale. The grey ones are the
-            model I didn't pick. Select a row to jump to it.
-          </p>
-        </div>
-      </section>
-
-      <section id="work" class="block">
-        <header class="block-head">
-          <p class="kicker">01 · Selected work</p>
-          <h2>Six projects: four live apps, plus analysis in SQL and Excel.</h2>
-        </header>
-
-        <article class="project" id="p-movie">
-          <a
-            class="shot"
-            data-link="movieDemo"
-            rel="noopener"
-            aria-label="Open the Semantic Movie Recommender demo"
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-pressed="false"
           >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i
-              ><span>huggingface.co/spaces/ANL2001/Movie_Recommender</span>
-            </div>
-            <img
-              src="assets/movie-recommender.jpg"
-              width="1440"
-              height="840"
-              alt="Semantic Movie Recommender returning Waking Life, Altered States, Paprika and Inception for the query 'A heist that takes place inside people's dreams'."
-              loading="lazy"
-            />
-          </a>
-          <div class="p-body">
-            <p class="p-tag">NLP · Vector search</p>
-            <h3>Semantic Movie Recommender</h3>
-            <p>
-              Describe a movie you're in the mood for, like “a heist that takes
-              place inside people's dreams”, and it finds the closest films by
-              meaning rather than keywords. I cleaned a 1.5M-title TMDB dump
-              down to 11,569 films, embedded each one with Sentence Transformers
-              and stored them in ChromaDB.
-            </p>
-            <p>
-              Every overview is also scored for emotion sentence by sentence, so
-              results can be sorted by tone. I tried zero-shot genre labelling
-              too. It beat chance by a lot but wasn't reliable enough, so TMDB's
-              own genres stay the source of truth.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>11.5K</dt>
-                <dd>films, cleaned from 1.5M titles</dd>
-              </div>
-              <div>
-                <dt>25K</dt>
-                <dd>sentences scored for emotion</dd>
-              </div>
-              <div>
-                <dt>46.7%</dt>
-                <dd>zero-shot genre accuracy (chance is 11%)</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>Sentence Transformers</li>
-              <li>ChromaDB</li>
-              <li>LangChain</li>
-              <li>Transformers</li>
-              <li>PyTorch</li>
-              <li>Gradio</li>
-            </ul>
-            <p class="links">
-              <a data-link="movieDemo" rel="noopener"
-                >Live demo <span aria-hidden="true">↗</span></a
-              ><a data-link="movieCode" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-
-        <article class="project flip" id="p-housing">
-          <a
-            class="shot"
-            data-link="housingDemo"
-            rel="noopener"
-            aria-label="Open the Housing Price API demo"
-          >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i
-              ><span>huggingface.co/spaces/ANL2001/Housing_Price_API</span>
-            </div>
-            <img
-              src="assets/housing.jpg"
-              width="1440"
-              height="900"
-              alt="House Price Predictor app with sliders and dropdowns for size, quality, year and location."
-              loading="lazy"
-            />
-          </a>
-          <div class="p-body">
-            <p class="p-tag">Machine learning · API</p>
-            <h3>Housing Price API</h3>
-            <p>
-              My entry for Kaggle's House Prices competition. A stacking
-              ensemble of Gradient Boosting, CatBoost and Kernel Ridge, with
-              features I engineered like total square footage, house age and
-              total bathrooms. Afterwards I served it with FastAPI, saved every
-              prediction to PostgreSQL, packaged it with Docker, and put a
-              Gradio demo on Hugging Face.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>#16</dt>
-                <dd>of 4,000+ on the Kaggle leaderboard</dd>
-              </div>
-              <div>
-                <dt>8</dt>
-                <dd>engineered features</dd>
-              </div>
-              <div>
-                <dt>3</dt>
-                <dd>models stacked into one</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>CatBoost</li>
-              <li>scikit-learn</li>
-              <li>FastAPI</li>
-              <li>PostgreSQL</li>
-              <li>Docker</li>
-              <li>Gradio</li>
-            </ul>
-            <p class="links">
-              <a data-link="housingDemo" rel="noopener"
-                >Live demo <span aria-hidden="true">↗</span></a
-              ><a data-link="housingHuggingFace" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-
-        <article class="project" id="p-churn">
-          <a
-            class="shot"
-            data-link="churnDemo"
-            rel="noopener"
-            aria-label="Open the Bank Customer Churn dashboard"
-          >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i
-              ><span>bankcustomerchurn-anl.streamlit.app</span>
-            </div>
-            <img
-              src="assets/churn.jpg"
-              width="1440"
-              height="700"
-              alt="Bank Churn Analysis dashboard showing 9,997 customers, a 52% active rate, customers by tenure, and active versus inactive cardholders."
-              loading="lazy"
-            />
-          </a>
-          <div class="p-body">
-            <p class="p-tag">Analysis · Dashboard</p>
-            <h3>Bank Customer Churn</h3>
-            <p>
-              Two messy Excel sheets on 10,000 bank customers, merged and tested
-              to find what really drives churn. Age and number of products
-              mattered most. Salary and tenure had no effect, and every customer
-              without a credit card was inactive.
-            </p>
-            <p>
-              XGBoost had the best accuracy but missed most of the customers who
-              left, so I kept Logistic Regression. The dashboard flags anyone
-              above 70% churn risk.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>71%</dt>
-                <dd>of churners caught (vs 47% for XGBoost)</dd>
-              </div>
-              <div>
-                <dt>10K</dt>
-                <dd>customers analysed</dd>
-              </div>
-              <div>
-                <dt>70%</dt>
-                <dd>risk threshold for flagging</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>Pandas</li>
-              <li>SciPy</li>
-              <li>XGBoost</li>
-              <li>Logistic Regression</li>
-              <li>Streamlit</li>
-            </ul>
-            <p class="links">
-              <a data-link="churnDemo" rel="noopener"
-                >Live demo <span aria-hidden="true">↗</span></a
-              ><a data-link="churnGithub" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-
-        <article class="project flip" id="p-click">
-          <a
-            class="shot"
-            data-link="clickDemo"
-            rel="noopener"
-            aria-label="Open the Click Analytics app"
-          >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i
-              ><span>clickanalyticsapp-anl.streamlit.app</span>
-            </div>
-            <img
-              src="assets/click-analytics.jpg"
-              width="1440"
-              height="860"
-              alt="Click Analytics app with a workflow guide in the sidebar and sections for data check, EDA and missing values."
-              loading="lazy"
-            />
-          </a>
-          <div class="p-body">
-            <p class="p-tag">Tooling · Streamlit</p>
-            <h3>Click Analytics</h3>
-            <p>
-              I kept rewriting the same EDA and preprocessing code for every
-              dataset, so I built this instead. Upload a CSV, explore it, fill
-              missing values, encode and scale, then train and compare models
-              with metrics and ROC curves. It checks the data at each step and
-              tells you what to fix.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>4</dt>
-                <dd>model libraries to train and compare</dd>
-              </div>
-              <div>
-                <dt>8</dt>
-                <dd>guided steps, from load to predict</dd>
-              </div>
-              <div>
-                <dt>0</dt>
-                <dd>lines of code needed</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>Streamlit</li>
-              <li>scikit-learn</li>
-              <li>XGBoost</li>
-              <li>LightGBM</li>
-              <li>CatBoost</li>
-            </ul>
-            <p class="links">
-              <a data-link="clickDemo" rel="noopener"
-                >Live demo <span aria-hidden="true">↗</span></a
-              ><a data-link="clickGithub" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-
-        <article class="project" id="p-telco">
-          <a
-            class="shot"
-            data-link="telcoGithub"
-            rel="noopener"
-            aria-label="Open the Telco Churn SQL Analysis repository"
-          >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i><span>sqlite3 telco_churn.db</span>
-            </div>
-            <div class="sql-body">
-              <pre class="sql-code"><span class="c">-- Q2. How does churn differ by contract type?</span>
-<span class="k">SELECT</span> contract,
-       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
-       <span class="f">ROUND</span>(100.0 * <span class="f">AVG</span>(churned), 1) <span class="k">AS</span> churn_rate_pct
-<span class="k">FROM</span> accounts
-<span class="k">GROUP BY</span> contract
-<span class="k">ORDER BY</span> churn_rate_pct <span class="k">DESC</span>;</pre>
-              <div class="sql-out" role="img" aria-label="Query result: month-to-month 42.7% churn, one year 11.3%, two year 2.8%.">
-                <div class="sql-row"><span>Month-to-month</span><span class="bar"><i style="--v: 42.7"></i></span><b>42.7%</b></div>
-                <div class="sql-row"><span>One year</span><span class="bar"><i style="--v: 11.3"></i></span><b>11.3%</b></div>
-                <div class="sql-row"><span>Two year</span><span class="bar"><i style="--v: 2.8"></i></span><b>2.8%</b></div>
-                <p class="sql-note">3 rows · churn rate by contract, 7,043 customers</p>
-              </div>
-            </div>
-          </a>
-          <div class="p-body">
-            <p class="p-tag">SQL · Analysis</p>
-            <h3>Telco Churn SQL Analysis</h3>
-            <p>
-              I loaded 7,043 telecom customers from a flat CSV into a SQLite
-              database I designed: three tables with keys and CHECK constraints,
-              a staging table for cleaning, and data quality checks before any
-              analysis. Then I answered eight business questions with CTEs,
-              window functions and EXISTS subqueries.
-            </p>
-            <p>
-              Month-to-month customers churn at 42.7%, against 2.8% on two-year
-              contracts. Among month-to-month internet customers, those with
-              tech support churn at 30.7% instead of 50.4%. That's a
-              correlation, not proof, so I suggested an A/B test to measure it.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>26.5%</dt>
-                <dd>churned, taking 30.5% of monthly revenue</dd>
-              </div>
-              <div>
-                <dt>72%</dt>
-                <dd>of lost revenue from month-to-month fiber</dd>
-              </div>
-              <div>
-                <dt>227</dt>
-                <dd>at-risk customers on a retention list</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>SQL</li>
-              <li>SQLite</li>
-              <li>CTEs</li>
-              <li>Window functions</li>
-              <li>Bash</li>
-            </ul>
-            <p class="links">
-              <a data-link="telcoGithub" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-
-        <article class="project flip" id="p-netflix">
-          <a
-            class="shot"
-            data-link="netflixGithub"
-            rel="noopener"
-            aria-label="Open the Netflix Movie Dataset Analysis repository"
-          >
-            <div class="shot-bar" aria-hidden="true">
-              <i></i><i></i><i></i
-              ><span>netflix-rotten-tomatoes-metacritic-imdb-analysis.xlsx</span>
-            </div>
-            <img
-              src="assets/netflix-dashboard.jpg"
-              width="937"
-              height="700"
-              alt="Netflix Excel dashboard with Category and Year slicers, donut charts for movies versus series, run time and trailer sites, and a monthly revenue chart."
-              loading="lazy"
-            />
-          </a>
-          <div class="p-body">
-            <p class="p-tag">Excel · Dashboard</p>
-            <h3>Netflix Movie Dataset Analysis</h3>
-            <p>
-              A three-page interactive Excel dashboard on 15,480 Netflix titles,
-              covering ratings, awards, box office and the people behind them. I
-              split multi-value fields like genres and actors into one row each,
-              and used Power Query to unpivot the score columns into one, so
-              every chart can switch metric with a single slicer.
-            </p>
-            <p>
-              Movies make up almost the whole catalogue, most titles run one to
-              two hours, and English is far ahead of Spanish, French and
-              Japanese.
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>15.5K</dt>
-                <dd>titles analysed</dd>
-              </div>
-              <div>
-                <dt>3</dt>
-                <dd>linked dashboard pages</dd>
-              </div>
-              <div>
-                <dt>8</dt>
-                <dd>metrics to rank by, from box office to IMDb</dd>
-              </div>
-            </dl>
-            <ul class="chips">
-              <li>Excel</li>
-              <li>Power Query</li>
-              <li>PivotTables</li>
-              <li>PivotCharts</li>
-              <li>Slicers</li>
-            </ul>
-            <p class="links">
-              <a data-link="netflixGithub" rel="noopener"
-                >Code <span aria-hidden="true">↗</span></a
-              >
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <section id="experience" class="block">
-        <header class="block-head">
-          <p class="kicker">02 · Experience</p>
-          <h2>Real data, real deadlines.</h2>
-        </header>
-        <dl class="rows-list jobs">
-          <div>
-            <dt>Jun – Aug 2026<small>Rangsit University</small></dt>
-            <dd>
-              <h4>Junior Data Analyst</h4>
-              <p>
-                Cleaned large, messy datasets in Python and Excel and fixed
-                inconsistencies between sources. Wrote scripts to replace manual
-                spreadsheet work, which <b>cut processing time by 20%</b>.
-              </p>
-            </dd>
-          </div>
-          <div>
-            <dt>Feb – Dec 2023<small>Myanmar Man-Power Company</small></dt>
-            <dd>
-              <h4>Office Associate Intern</h4>
-              <p>
-                Prepared the monthly income and profit-and-loss reports for
-                leadership. Wrote meeting minutes and candidate summaries for a
-                15-person hiring pipeline with 3 overseas hiring managers.
-              </p>
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="skills" class="block">
-        <header class="block-head">
-          <p class="kicker">03 · Skills</p>
-          <h2>What I use day to day.</h2>
-        </header>
-        <dl class="rows-list skills">
-          <div>
-            <dt>Languages</dt>
-            <dd>Python, SQL (SQLite), R, TypeScript</dd>
-          </div>
-          <div>
-            <dt>Machine learning</dt>
-            <dd>
-              scikit-learn, XGBoost, LightGBM, CatBoost, TensorFlow, PyTorch
-            </dd>
-          </div>
-          <div>
-            <dt>NLP &amp; search</dt>
-            <dd>
-              Hugging Face Transformers, Sentence Transformers, LangChain,
-              ChromaDB
-            </dd>
-          </div>
-          <div>
-            <dt>Data &amp; analysis</dt>
-            <dd>
-              Pandas, NumPy, SciPy, Matplotlib, Excel (Power Query, PivotTables),
-              Jupyter
-            </dd>
-          </div>
-          <div>
-            <dt>Apps &amp; deployment</dt>
-            <dd>
-              Streamlit, Gradio, FastAPI, PostgreSQL, Docker, Git, React, D3.js
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="about" class="block">
-        <header class="block-head">
-          <p class="kicker">04 · About</p>
-          <h2>From Myanmar, studying in Thailand.</h2>
-        </header>
-        <div class="about-grid">
-          <div class="prose">
-            <p>
-              I'm a Computer Science student at Rangsit University, graduating
-              in 2027. Most of my time outside class goes into machine learning
-              projects.
-            </p>
-            <p>
-              The part I like most is finding out what the data is really saying
-              before I build anything. In my churn project, for example, the
-              tests showed that a customer's salary and tenure had no effect on
-              whether they left.
-            </p>
-            <p>
-              Before university I worked at a manpower company in Myanmar,
-              making the monthly financial reports for management. It taught me
-              that a number only helps if the person reading it understands it.
-              I speak Burmese, English and some Thai.
-            </p>
-          </div>
-          <ol class="timeline">
-            <li>
-              <span>2024–27</span>
-              <div>
-                <b>B.Sc. Computer Science</b>Rangsit University. Machine
-                learning, big data analytics, databases, computer vision.
-              </div>
-            </li>
-            <li>
-              <span>Coursera</span>
-              <div>
-                <b>Machine Learning Specialization</b>Plus Statistics &amp;
-                Probability for ML and Data Science.
-              </div>
-            </li>
-            <li>
-              <span>fCC</span>
-              <div>
-                <b>Data Analysis with Python</b>Plus Scientific Computing with
-                Python, freeCodeCamp.
-              </div>
-            </li>
-            <li>
-              <span>TOEIC</span>
-              <div><b>860 / 990</b>Listening &amp; Reading, CEFR B2.</div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="contact" class="block contact">
-        <header class="block-head" style="max-width: none">
-          <p class="kicker">05 · Contact</p>
-          <h2>
-            Hiring for a data role?
-            <a href="mailto:aungnyilatt21@gmail.com"
-              >Email me<span class="dot">.</span></a
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
             >
-          </h2>
-        </header>
-        <p class="contact-links">
-          <a href="mailto:aungnyilatt21@gmail.com">aungnyilatt21@gmail.com</a>
-          <a data-link="linkedin" rel="noopener"
-            >LinkedIn <span aria-hidden="true">↗</span></a
-          >
-          <a data-link="github" rel="noopener"
-            >GitHub <span aria-hidden="true">↗</span></a
-          >
-          <a data-link="resume" rel="noopener"
-            >Résumé (PDF) <span aria-hidden="true">↗</span></a
-          >
-        </p>
-      </section>
-    </main>
+              <circle cx="12" cy="12" r="8.5" />
+              <path
+                d="M12 3.5a8.5 8.5 0 0 1 0 17z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </nav>
+      </header>
 
-    <footer class="foot">
-      <span>© <span id="year">2026</span> Aung Nyi Latt</span>
-      <span>Burmese · English · Thai</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
+      <main id="top">
+        <section class="intro">
+          <div class="intro-text">
+            <h1>Aung Nyi Latt</h1>
+            <p class="lede">
+              I analyse data and build models, and I try to be clear about what
+              the numbers do and don't show.
+            </p>
+            <p class="plain">
+              Computer Science student at Rangsit University in Pathum Thani,
+              Thailand, graduating in 2027. Open to Data &amp; AI internships.
+            </p>
+          </div>
+
+          <!-- Personal visual. To use a photo instead, replace this <figure> with:
+             <figure><img src="assets/portrait.jpg" alt="Aung Nyi Latt" width="800" height="1000"></figure> -->
+          <figure class="figure" aria-labelledby="fig-title">
+            <h2 id="fig-title">Churn rate by number of products held</h2>
+            <p class="unit">10,000 bank customers, % who left</p>
+            <div
+              class="chart num"
+              role="img"
+              aria-label="Churn rate: 1 product 27.7%, 2 products 7.6%, 3 products 82.7%, 4 products 100%. All customers 20.4%."
+            >
+              <div class="ref" aria-hidden="true">
+                <span>all customers 20.4%</span>
+              </div>
+              <div class="chart-row">
+                <span class="lbl">1 product<small>5,081 people</small></span
+                ><span class="track"><i style="--v: 27.7"></i></span
+                ><span class="val">27.7%</span>
+              </div>
+              <div class="chart-row">
+                <span class="lbl">2 products<small>4,590 people</small></span
+                ><span class="track"><i style="--v: 7.6"></i></span
+                ><span class="val">7.6%</span>
+              </div>
+              <div class="chart-row hl">
+                <span class="lbl">3 products<small>266 people</small></span
+                ><span class="track"><i style="--v: 82.7"></i></span
+                ><span class="val">82.7%</span>
+              </div>
+              <div class="chart-row hl">
+                <span class="lbl">4 products<small>60 people</small></span
+                ><span class="track"><i style="--v: 100"></i></span
+                ><span class="val">100%</span>
+              </div>
+            </div>
+            <figcaption>
+              From my bank churn analysis. Customers with two products were the
+              most loyal, and almost everyone with three or four left. Those two
+              groups are small, only 326 people, so I treat this as a strong
+              lead rather than a rule. Finding patterns like this is the part of
+              the work I enjoy most.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="work">
+          <h2>Selected work</h2>
+
+          <article class="feature" id="churn">
+            <div class="feature-head">
+              <h3>Bank customer churn</h3>
+              <p class="links">
+                <a data-link="churnDemo">Dashboard</a
+                ><a data-link="churnGithub">Code</a>
+              </p>
+            </div>
+            <p class="summary">
+              Which of 10,000 bank customers are likely to leave, and why.
+            </p>
+            <div class="feature-body">
+              <div>
+                <dl class="pdr">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>
+                      About one in five customers had left. The bank needed to
+                      know who was at risk and what was driving it.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Finding</dt>
+                    <dd>
+                      Statistical tests showed age and number of products drove
+                      churn. Salary and tenure had no effect.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Decision</dt>
+                    <dd>
+                      I chose XGBoost because it had the best F1 score across
+                      both classes. It catches fewer churners than Logistic
+                      Regression, but its alerts are right far more often. I
+                      kept the Logistic Regression coefficients to explain which
+                      features matter.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>
+                      A Streamlit dashboard listing current customers above 70%
+                      churn risk. Catching more churners is the next step, by
+                      tuning the threshold.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="evidence">
+                <table class="num">
+                  <caption>
+                    Test set of 2,000 customers, 408 of whom churned. With only
+                    20% leaving, a model that predicts “stays” for everyone
+                    already scores 80% accuracy. That's why I compared recall
+                    and precision instead of accuracy.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Model</th>
+                      <th scope="col">Churners caught<br />(recall)</th>
+                      <th scope="col">
+                        Alerts that were right<br />(precision)
+                      </th>
+                      <th scope="col">Accuracy</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="baseline">
+                      <th scope="row">Predict “stays” for all</th>
+                      <td>0%</td>
+                      <td>–</td>
+                      <td>80%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Logistic Regression<small>balanced class weights</small>
+                      </th>
+                      <td class="hl">71%</td>
+                      <td>49%</td>
+                      <td>79%</td>
+                    </tr>
+                    <tr class="chosen">
+                      <th scope="row">
+                        XGBoost<small>used for risk scores</small>
+                      </th>
+                      <td>47%</td>
+                      <td class="hl">73%</td>
+                      <td>86%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature" id="movie">
+            <div class="feature-head">
+              <h3>Semantic movie recommender</h3>
+              <p class="links">
+                <a data-link="movieDemo">Live demo</a
+                ><a data-link="movieCode">Code</a>
+              </p>
+            </div>
+            <p class="summary">
+              Describe a film in plain English and get matches by meaning, not
+              keywords.
+            </p>
+            <div class="feature-body">
+              <div>
+                <dl class="pdr">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>
+                      Keyword search can't answer “a heist that takes place
+                      inside people's dreams”. I wanted search that understands
+                      the description.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Decision</dt>
+                    <dd>
+                      I cleaned a 1.5M-title TMDB dump down to 11,569 films,
+                      embedded each description with Sentence Transformers and
+                      search them in ChromaDB. I also tested zero-shot genre
+                      labels, but they weren't reliable, so the genre filter
+                      uses TMDB's own genres.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>
+                      A Gradio app on Hugging Face. That heist query returns
+                      Waking Life, Altered States, Paprika and Inception as the
+                      top four.
+                    </dd>
+                  </div>
+                </dl>
+                <p class="keynum num">
+                  <strong>46.7%</strong
+                  ><span
+                    >zero-shot genre accuracy on 199 films across 9 genres.
+                    Chance is 11%, so the model learned something, but not
+                    enough to trust over real labels.</span
+                  >
+                </p>
+              </div>
+              <figure>
+                <div class="shot">
+                  <a
+                    data-link="movieDemo"
+                    aria-label="Open the movie recommender demo"
+                    ><img
+                      src="assets/movie-recommender.jpg"
+                      width="1440"
+                      height="840"
+                      alt="The movie recommender showing Waking Life, Altered States, Paprika and Inception for the query 'A heist that takes place inside people's dreams'."
+                      loading="lazy"
+                  /></a>
+                </div>
+                <figcaption class="shot-caption">
+                  The live app, with results for the heist query.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="feature" id="click">
+            <div class="feature-head">
+              <h3>Click Analytics</h3>
+              <p class="links">
+                <a data-link="clickDemo">Live demo</a
+                ><a data-link="clickGithub">Code</a>
+              </p>
+            </div>
+            <p class="summary">
+              Take a CSV from raw data to compared models, without rewriting the
+              same code.
+            </p>
+            <div class="feature-body">
+              <div>
+                <dl class="pdr">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>
+                      Every new dataset meant rewriting the same exploration,
+                      cleaning and preprocessing code before I could compare a
+                      single model.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Decision</dt>
+                    <dd>
+                      I built a guided workflow instead of a one-click button.
+                      It checks the data at each step and explains what to fix
+                      before it can affect the results, and every change is
+                      listed and can be undone.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>
+                      A Streamlit app that trains scikit-learn, XGBoost,
+                      LightGBM or CatBoost models and compares them on metrics
+                      and ROC curves.
+                    </dd>
+                  </div>
+                </dl>
+                <p class="keynum num">
+                  <strong>8 steps</strong
+                  ><span
+                    >from loading a dataset to predicting new data, with the
+                    steps you've done ticked off in a sidebar guide.</span
+                  >
+                </p>
+              </div>
+              <figure>
+                <div class="shot">
+                  <a
+                    data-link="clickDemo"
+                    aria-label="Open the Click Analytics app"
+                    ><img
+                      src="assets/click-analytics.jpg"
+                      width="1440"
+                      height="860"
+                      alt="Click Analytics with the Wine sample dataset loaded, a sidebar workflow guide of 8 steps, and sections for data check, exploratory analysis and missing values."
+                      loading="lazy"
+                  /></a>
+                </div>
+                <figcaption class="shot-caption">
+                  The live app with a sample dataset loaded. The sidebar tracks
+                  which steps are done.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section class="section" id="more">
+          <h2>More projects</h2>
+          <ul class="more">
+            <li>
+              <div>
+                <h3>Housing price model</h3>
+                <span class="kind">Machine learning · API</span>
+                <p class="links">
+                  <a data-link="housingDemo">Demo</a
+                  ><a data-link="housingCode">Code</a>
+                </p>
+              </div>
+              <p>
+                A stacking ensemble of Gradient Boosting, CatBoost and Kernel
+                Ridge with 8 engineered features, such as total square footage
+                and house age. Served through FastAPI with each prediction
+                logged to PostgreSQL, packaged with Docker.
+              </p>
+              <p class="fact num">
+                Ranked <b>16th of 4,000+</b> in Kaggle's House Prices
+                competition.
+              </p>
+            </li>
+            <li>
+              <div>
+                <h3>Telco churn in SQL</h3>
+                <span class="kind">SQL · SQLite</span>
+                <p class="links"><a data-link="telcoGithub">Code</a></p>
+              </div>
+              <p>
+                I designed a three-table schema with keys and constraints for
+                7,043 customers, ran data quality checks, then answered eight
+                retention questions with CTEs and window functions. The
+                tech-support finding is a correlation, so I suggested an A/B
+                test before acting on it.
+              </p>
+              <p class="fact num">
+                Month-to-month customers churn at <b>42.7%</b>, against 2.8% on
+                two-year contracts.
+              </p>
+            </li>
+            <li>
+              <div>
+                <h3>Netflix catalogue dashboard</h3>
+                <span class="kind">Excel · Power Query</span>
+                <p class="links"><a data-link="netflixGithub">Code</a></p>
+              </div>
+              <p>
+                A three-page Excel dashboard on 15,480 titles. I used Power
+                Query to unpivot the score columns into one, so every chart can
+                re-rank by box office, awards, IMDb, Rotten Tomatoes or
+                Metacritic with a single slicer.
+              </p>
+              <p class="fact num">
+                <b>15,480</b> titles, with 8 metrics to rank them by.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="experience">
+          <h2>Experience</h2>
+          <ul class="jobs">
+            <li>
+              <span class="when num">Jun – Aug 2026</span>
+              <div>
+                <h3>Junior Data Analyst <span>· Rangsit University</span></h3>
+                <p>
+                  Cleaned large, messy datasets in Python and Excel and fixed
+                  inconsistencies between sources. Wrote scripts to replace
+                  manual spreadsheet work, which cut processing time by 20%.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="when num">Feb – Dec 2023</span>
+              <div>
+                <h3>
+                  Office Associate Intern
+                  <span>· Myanmar Man-Power Company</span>
+                </h3>
+                <p>
+                  Prepared the monthly income and profit-and-loss reports for
+                  leadership. Wrote meeting minutes and candidate summaries for
+                  a 15-person hiring pipeline with 3 overseas hiring managers.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="tools">
+          <h2>Tools, and where they show up</h2>
+          <p class="section-note">
+            I've only listed tools you can see in the projects above.
+          </p>
+          <table class="tools">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Tools</th>
+                <th scope="col">Shown in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Analysis</th>
+                <td>
+                  Python (Pandas, NumPy), SciPy statistical tests, SQL (SQLite),
+                  Excel (Power Query, PivotTables)
+                </td>
+                <td>
+                  Bank churn, Telco SQL, Netflix dashboard, Junior Data Analyst
+                  role
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Modelling</th>
+                <td>scikit-learn, XGBoost, LightGBM, CatBoost</td>
+                <td>Bank churn, Housing price model, Click Analytics</td>
+              </tr>
+              <tr>
+                <th scope="row">NLP and search</th>
+                <td>
+                  Hugging Face Transformers, Sentence Transformers, ChromaDB,
+                  LangChain
+                </td>
+                <td>Movie recommender</td>
+              </tr>
+              <tr>
+                <th scope="row">Shipping</th>
+                <td>Streamlit, Gradio, FastAPI, PostgreSQL, Docker, Git</td>
+                <td>
+                  Bank churn, Movie recommender, Housing price model, Click
+                  Analytics
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Charts</th>
+                <td>Matplotlib, Seaborn, Plotly</td>
+                <td>Bank churn</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="about">
+          <h2>About</h2>
+          <div class="about">
+            <div class="prose">
+              <p>
+                I'm from Myanmar and study Computer Science at Rangsit
+                University in Thailand. Most of my time outside class goes into
+                projects like the ones above, usually starting from a messy
+                dataset.
+              </p>
+              <p>
+                Before university I worked at a manpower company in Myanmar,
+                preparing the monthly financial reports for management. It
+                taught me that a number only helps if the person reading it
+                understands it. I still try to present results that way: with
+                the baseline, the sample size and what I'd check next.
+              </p>
+            </div>
+            <dl class="facts-list">
+              <div>
+                <dt>Education</dt>
+                <dd>B.Sc. Computer Science, Rangsit University, 2024–2027</dd>
+              </div>
+              <div>
+                <dt>Courses</dt>
+                <dd>
+                  Coursera Machine Learning Specialization; Statistics &amp;
+                  Probability for ML and Data Science; freeCodeCamp Data
+                  Analysis with Python
+                </dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>
+                  Burmese (native), English (fluent, TOEIC 860/990), Thai
+                  (basic)
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section contact" id="contact">
+          <h2>Contact</h2>
+          <p class="big">
+            If you're hiring for a data role, email is the quickest way to reach
+            me.
+          </p>
+          <p class="contact-line">
+            <a href="mailto:aungnyilatt21@gmail.com">aungnyilatt21@gmail.com</a>
+            <a data-link="linkedin">LinkedIn</a>
+            <a data-link="github">GitHub</a>
+            <a data-link="resume">Résumé</a>
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>© <span id="year">2026</span> Aung Nyi Latt</span>
+        <a href="#top">Back to top</a>
+      </footer>
+    </div>
 
     <script>
       // Edit links here. Any link left as "" is hidden automatically.
@@ -1591,75 +1261,67 @@
         linkedin: "https://linkedin.com/in/aung-nyi-latt",
         github: "https://github.com/AUNGNYILATT421",
         resume:
-          "https://drive.google.com/file/d/1EQSvxt8eFtzy7oix0S-9rKm-XHQh8O8w/view?usp=sharing",
-        housingDemo: "https://huggingface.co/spaces/ANL2001/Housing_Price_API",
-        housingHuggingFace:
-          "https://huggingface.co/spaces/ANL2001/Housing_Price_API/tree/main",
+          "https://drive.google.com/file/d/12FAFKBnzzz3m29h0cgnPwWDyEkdS1M6-/view?usp=sharing",
         churnDemo: "https://bankcustomerchurn-anl.streamlit.app/",
         churnGithub: "https://github.com/AUNGNYILATT421/Bank_Customer_Churn",
-        clickDemo: "https://clickanalyticsapp-anl.streamlit.app/",
-        clickGithub: "https://github.com/AUNGNYILATT421/Click_Analytics_App",
         movieDemo: "https://huggingface.co/spaces/ANL2001/Movie_Recommender",
         movieCode:
           "https://huggingface.co/spaces/ANL2001/Movie_Recommender/tree/main",
-        telcoGithub: "https://github.com/AUNGNYILATT421/Telco-Churn-SQL-Analysis",
-        netflixGithub: "https://github.com/AUNGNYILATT421/Movie-Dataset-Analysis",
+        housingDemo: "https://huggingface.co/spaces/ANL2001/Housing_Price_API",
+        housingCode:
+          "https://huggingface.co/spaces/ANL2001/Housing_Price_API/tree/main",
+        telcoGithub:
+          "https://github.com/AUNGNYILATT421/Telco-Churn-SQL-Analysis",
+        netflixGithub:
+          "https://github.com/AUNGNYILATT421/Movie-Dataset-Analysis",
+        clickDemo: "https://clickanalyticsapp-anl.streamlit.app/",
+        clickGithub: "https://github.com/AUNGNYILATT421/Click_Analytics_App",
       };
+      document.querySelectorAll("[data-link]").forEach(function (el) {
+        var url = LINKS[el.dataset.link];
+        if (url) {
+          el.href = url;
+          if (/^https?:/.test(url)) {
+            el.target = "_blank";
+            el.rel = "noopener";
+          }
+        } else if (el.querySelector("img")) {
+          el.replaceWith.apply(el, Array.prototype.slice.call(el.childNodes));
+        } else {
+          el.remove();
+        }
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
 
+      // Theme toggle: follows the system until the visitor picks one.
       (function () {
         var root = document.documentElement;
-        root.classList.add("js");
-
-        document.querySelectorAll("[data-link]").forEach(function (el) {
-          var url = LINKS[el.dataset.link];
-          if (url) {
-            el.href = url;
-            if (/^https?:/.test(url)) el.target = "_blank";
-          } else if (el.classList.contains("shot")) {
-            var div = document.createElement("div");
-            div.className = el.className;
-            while (el.firstChild) div.appendChild(el.firstChild);
-            el.replaceWith(div);
-          } else {
-            el.remove();
-          }
-        });
-
-        // Theme toggle: follows the system until the visitor chooses.
-        document.getElementById("theme").addEventListener("click", function () {
-          var cur =
-            root.dataset.theme ||
-            (matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark");
-          var next = cur === "dark" ? "light" : "dark";
-          root.dataset.theme = next;
+        var btn = document.getElementById("themeToggle");
+        var label = document.getElementById("themeLabel");
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        function isDark() {
+          return root.dataset.theme
+            ? root.dataset.theme === "dark"
+            : media.matches;
+        }
+        function sync() {
+          var dark = isDark();
+          label.textContent = dark ? "Light" : "Dark";
+          btn.setAttribute(
+            "aria-label",
+            dark ? "Switch to light mode" : "Switch to dark mode",
+          );
+          btn.setAttribute("aria-pressed", String(dark));
+        }
+        btn.addEventListener("click", function () {
+          root.dataset.theme = isDark() ? "light" : "dark";
           try {
-            localStorage.setItem("theme", next);
+            localStorage.setItem("theme", root.dataset.theme);
           } catch (e) {}
+          sync();
         });
-
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        var targets = document.querySelectorAll(
-          ".block-head, .project, .rows-list > div, .about-grid > *, .contact-links",
-        );
-        if (!("IntersectionObserver" in window)) return;
-        var obs = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                e.target.classList.add("in");
-                obs.unobserve(e.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px" },
-        );
-        targets.forEach(function (el) {
-          el.classList.add("reveal");
-          obs.observe(el);
-        });
+        if (media.addEventListener) media.addEventListener("change", sync);
+        sync();
       })();
     </script>
   </body>
